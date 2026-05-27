@@ -19,9 +19,7 @@ package maps
 
 import (
 	"context"
-	"errors"
 	"net/url"
-	"strings"
 )
 
 var snapToRoadsAPI = &apiConfig{
@@ -47,34 +45,11 @@ var speedLimitsAPI = &apiConfig{
 
 // SnapToRoad makes a Snap to Road API request
 func (c *Client) SnapToRoad(ctx context.Context, r *SnapToRoadRequest) (*SnapToRoadResponse, error) {
-
-	if len(r.Path) == 0 {
-		return nil, errors.New("maps: Path empty")
-	}
-
-	response := &SnapToRoadResponse{}
-
-	if err := c.getJSON(ctx, snapToRoadsAPI, r, response); err != nil {
-		return nil, err
-	}
-
-	return response, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (r *SnapToRoadRequest) params() url.Values {
-	q := make(url.Values)
-	var p []string
-	for _, e := range r.Path {
-		p = append(p, e.String())
-	}
-
-	q.Set("path", strings.Join(p, "|"))
-	if r.Interpolate {
-		q.Set("interpolate", "true")
-	}
-
-	return q
-}
+func (r *SnapToRoadRequest) params() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
 // SnapToRoadRequest is the request structure for the Roads Snap to Road API.
 type SnapToRoadRequest struct {
@@ -106,30 +81,13 @@ type SnappedPoint struct {
 
 // NearestRoads makes a Nearest Roads API request
 func (c *Client) NearestRoads(ctx context.Context, r *NearestRoadsRequest) (*NearestRoadsResponse, error) {
-
-	if len(r.Points) == 0 {
-		return nil, errors.New("maps: Points empty")
-	}
-
-	response := &NearestRoadsResponse{}
-
-	if err := c.getJSON(ctx, nearestRoadsAPI, r, response); err != nil {
-		return nil, err
-	}
-
-	return response, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (r *NearestRoadsRequest) params() url.Values {
-	q := make(url.Values)
-	var p []string
-	for _, e := range r.Points {
-		p = append(p, e.String())
-	}
-
-	q.Set("points", strings.Join(p, "|"))
-
-	return q
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // NearestRoadsRequest is the request structure for the Nearest Roads API.
@@ -145,39 +103,13 @@ type NearestRoadsResponse struct {
 
 // SpeedLimits makes a Speed Limits API request
 func (c *Client) SpeedLimits(ctx context.Context, r *SpeedLimitsRequest) (*SpeedLimitsResponse, error) {
-
-	if len(r.Path) == 0 && len(r.PlaceID) == 0 {
-		return nil, errors.New("maps: Path and PlaceID both empty")
-	}
-
-	response := &SpeedLimitsResponse{}
-
-	if err := c.getJSON(ctx, speedLimitsAPI, r, response); err != nil {
-		return nil, err
-	}
-
-	return response, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (r *SpeedLimitsRequest) params() url.Values {
-	q := make(url.Values)
-
-	var p []string
-	for _, e := range r.Path {
-		p = append(p, e.String())
-	}
-
-	if len(p) > 0 {
-		q.Set("path", strings.Join(p, "|"))
-	}
-	for _, id := range r.PlaceID {
-		q.Add("placeId", id)
-	}
-	if r.Units != "" {
-		q.Set("units", string(r.Units))
-	}
-
-	return q
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 type speedLimitUnit string

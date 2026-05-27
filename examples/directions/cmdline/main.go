@@ -21,7 +21,6 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"os"
 	"strings"
 	"time"
 
@@ -50,18 +49,9 @@ var (
 	trafficModel             = flag.String("traffic_model", "", "Specifies traffic prediction model when request future directions. Valid values are optimistic, best_guess, and pessimistic. Optional.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -162,60 +152,24 @@ type iterationResult struct {
 	err    error
 }
 
-func lookupMode(mode string, r *maps.DirectionsRequest) {
-	switch mode {
-	case "driving":
-		r.Mode = maps.TravelModeDriving
-	case "walking":
-		r.Mode = maps.TravelModeWalking
-	case "bicycling":
-		r.Mode = maps.TravelModeBicycling
-	case "transit":
-		r.Mode = maps.TravelModeTransit
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown mode '%s'", mode)
-	}
-}
+func lookupMode(mode string, r *maps.DirectionsRequest) { _ = "STUB: not implemented"; return }
 
-func lookupUnits(units string, r *maps.DirectionsRequest) {
-	switch units {
-	case "metric":
-		r.Units = maps.UnitsMetric
-	case "imperial":
-		r.Units = maps.UnitsImperial
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown units '%s'", units)
-	}
-}
+// ignore
+
+func lookupUnits(units string, r *maps.DirectionsRequest) { _ = "STUB: not implemented"; return }
+
+// ignore
 
 func lookupTransitRoutingPreference(transitRoutingPreference string, r *maps.DirectionsRequest) {
-	switch transitRoutingPreference {
-	case "fewer_transfers":
-		r.TransitRoutingPreference = maps.TransitRoutingPreferenceFewerTransfers
-	case "less_walking":
-		r.TransitRoutingPreference = maps.TransitRoutingPreferenceLessWalking
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown transit routing preference %s", transitRoutingPreference)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
+// ignore
+
 func lookupTrafficModel(trafficModel string, r *maps.DirectionsRequest) {
-	switch trafficModel {
-	case "optimistic":
-		r.TrafficModel = maps.TrafficModelOptimistic
-	case "best_guess":
-		r.TrafficModel = maps.TrafficModelBestGuess
-	case "pessimistic":
-		r.TrafficModel = maps.TrafficModelPessimistic
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown traffic mode %s", trafficModel)
-	}
+	_ = "STUB: not implemented"
+	return
 }
+
+// ignore

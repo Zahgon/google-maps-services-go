@@ -15,18 +15,13 @@
 package internal
 
 import (
-	"crypto/hmac"
-	"crypto/sha1"
-	"encoding/base64"
-	"fmt"
 	"net/url"
 )
 
 // generateSignature generates the base64 URL-encoded HMAC-SHA1 signature for the key and plaintext message.
 func generateSignature(key []byte, message string) (string, error) {
-	mac := hmac.New(sha1.New, key)
-	mac.Write([]byte(message))
-	return base64.URLEncoding.EncodeToString(mac.Sum(nil)), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // SignURL signs a url with a signature.
@@ -35,11 +30,6 @@ func generateSignature(key []byte, message string) (string, error) {
 // See: https://developers.google.com/maps/documentation/business/webservices/auth#digital_signatures
 // See: https://developers.google.com/maps/faq#using-google-maps-apis
 func SignURL(path string, signature []byte, q url.Values) (string, error) {
-	encodedQuery := q.Encode()
-	message := fmt.Sprintf("%s?%s", path, encodedQuery)
-	s, err := generateSignature(signature, message)
-	if err != nil {
-		return "", err
-	}
-	return fmt.Sprintf("%s&signature=%s", encodedQuery, s), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }

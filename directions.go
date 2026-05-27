@@ -15,12 +15,8 @@
 package maps
 
 import (
-	"bytes"
 	"context"
-	"errors"
-	"fmt"
 	"net/url"
-	"strings"
 	"time"
 )
 
@@ -33,101 +29,13 @@ var directionsAPI = &apiConfig{
 
 // Directions issues the Directions request and retrieves the Response
 func (c *Client) Directions(ctx context.Context, r *DirectionsRequest) ([]Route, []GeocodedWaypoint, error) {
-	if r.Origin == "" {
-		return nil, nil, errors.New("maps: origin missing")
-	}
-	if r.Destination == "" {
-		return nil, nil, errors.New("maps: destination missing")
-	}
-	if r.Mode != "" && TravelModeDriving != r.Mode && TravelModeWalking != r.Mode && TravelModeBicycling != r.Mode && TravelModeTransit != r.Mode {
-		return nil, nil, fmt.Errorf("maps: unknown Mode: '%s'", r.Mode)
-	}
-	if r.DepartureTime != "" && r.ArrivalTime != "" {
-		return nil, nil, errors.New("maps: DepartureTime and ArrivalTime both specified")
-	}
-	if len(r.TransitMode) != 0 && r.Mode != TravelModeTransit {
-		return nil, nil, errors.New("maps: TransitMode specified while Mode != TravelModeTransit")
-	}
-	if r.TransitRoutingPreference != "" && r.Mode != TravelModeTransit {
-		return nil, nil, errors.New("maps: mode of transit '" + string(r.Mode) + "' invalid for TransitRoutingPreference")
-	}
-
-	var response struct {
-		Routes            []Route            `json:"routes"`
-		GeocodedWaypoints []GeocodedWaypoint `json:"geocoded_waypoints"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, directionsAPI, r, &response); err != nil {
-		return nil, nil, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return nil, nil, err
-	}
-
-	return response.Routes, response.GeocodedWaypoints, nil
+	_ = "STUB: not implemented"
+	return nil, nil, nil
 }
 
-func getWaypointsQueryString(r *DirectionsRequest) string {
-	var b bytes.Buffer
-	if r.Optimize {
-		b.WriteString("optimize:true|")
-	}
-	b.WriteString(strings.Join(r.Waypoints, "|"))
-	return b.String()
-}
+func getWaypointsQueryString(r *DirectionsRequest) string { _ = "STUB: not implemented"; return "" }
 
-func (r *DirectionsRequest) params() url.Values {
-	q := make(url.Values)
-	q.Set("origin", r.Origin)
-	q.Set("destination", r.Destination)
-	if r.Mode != "" {
-		q.Set("mode", string(r.Mode))
-	}
-	if r.DepartureTime != "" {
-		q.Set("departure_time", r.DepartureTime)
-	}
-	if r.ArrivalTime != "" {
-		q.Set("arrival_time", r.ArrivalTime)
-	}
-	if len(r.Waypoints) != 0 {
-		q.Set("waypoints", getWaypointsQueryString(r))
-	}
-	if r.Alternatives {
-		q.Set("alternatives", "true")
-	}
-	if len(r.Avoid) > 0 {
-		var avoid []string
-		for _, a := range r.Avoid {
-			avoid = append(avoid, string(a))
-		}
-		q.Set("avoid", strings.Join(avoid, "|"))
-	}
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-	if r.Units != "" {
-		q.Set("units", string(r.Units))
-	}
-	if r.Region != "" {
-		q.Set("region", r.Region)
-	}
-	if len(r.TransitMode) != 0 {
-		var transitMode []string
-		for _, t := range r.TransitMode {
-			transitMode = append(transitMode, string(t))
-		}
-		q.Set("transit_mode", strings.Join(transitMode, "|"))
-	}
-	if r.TransitRoutingPreference != "" {
-		q.Set("transit_routing_preference", string(r.TransitRoutingPreference))
-	}
-	if r.TrafficModel != "" {
-		q.Set("traffic_model", string(r.TrafficModel))
-	}
-	return q
-}
+func (r *DirectionsRequest) params() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
 // DirectionsRequest is the functional options struct for directions.Get
 type DirectionsRequest struct {

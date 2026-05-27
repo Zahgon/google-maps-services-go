@@ -19,9 +19,6 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
-	"log"
-	"os"
 	"strconv"
 	"time"
 
@@ -38,18 +35,9 @@ var (
 	language  = flag.String("language", "", "The language in which to return results.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -81,12 +69,4 @@ func main() {
 	pretty.Println(resp)
 }
 
-func parseLocation(location string, r *maps.TimezoneRequest) {
-	if location != "" {
-		l, err := maps.ParseLatLng(location)
-		check(err)
-		r.Location = &l
-	} else {
-		usageAndExit("location is required")
-	}
-}
+func parseLocation(location string, r *maps.TimezoneRequest) { _ = "STUB: not implemented"; return }

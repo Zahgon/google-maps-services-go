@@ -19,9 +19,6 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
-	"log"
-	"os"
 
 	"github.com/kr/pretty"
 	"googlemaps.github.io/maps"
@@ -41,18 +38,9 @@ var (
 	placeType = flag.String("type", "", "Restricts the results to places matching the specified type.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -85,49 +73,16 @@ func main() {
 	pretty.Println(resp)
 }
 
-func parseLocation(location string, r *maps.TextSearchRequest) {
-	if location != "" {
-		l, err := maps.ParseLatLng(location)
-		check(err)
-		r.Location = &l
-	}
-}
+func parseLocation(location string, r *maps.TextSearchRequest) { _ = "STUB: not implemented"; return }
 
 func parsePriceLevel(priceLevel string) maps.PriceLevel {
-	switch priceLevel {
-	case "0":
-		return maps.PriceLevelFree
-	case "1":
-		return maps.PriceLevelInexpensive
-	case "2":
-		return maps.PriceLevelModerate
-	case "3":
-		return maps.PriceLevelExpensive
-	case "4":
-		return maps.PriceLevelVeryExpensive
-	default:
-		usageAndExit(fmt.Sprintf("Unknown price level: '%s'", priceLevel))
-	}
-	return maps.PriceLevelFree
+	_ = "STUB: not implemented"
+	return *new(maps.PriceLevel)
 }
 
 func parsePriceLevels(minprice string, maxprice string, r *maps.TextSearchRequest) {
-	if minprice != "" {
-		r.MinPrice = parsePriceLevel(minprice)
-	}
-
-	if maxprice != "" {
-		r.MaxPrice = parsePriceLevel(minprice)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
-func parsePlaceType(placeType string, r *maps.TextSearchRequest) {
-	if placeType != "" {
-		t, err := maps.ParsePlaceType(placeType)
-		if err != nil {
-			usageAndExit(fmt.Sprintf("Unknown place type \"%v\"", placeType))
-		}
-
-		r.Type = t
-	}
-}
+func parsePlaceType(placeType string, r *maps.TextSearchRequest) { _ = "STUB: not implemented"; return }

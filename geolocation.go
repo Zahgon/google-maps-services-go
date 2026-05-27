@@ -19,7 +19,6 @@ package maps
 
 import (
 	"context"
-	"fmt"
 )
 
 var geolocationAPI = &apiConfig{
@@ -31,19 +30,11 @@ var geolocationAPI = &apiConfig{
 
 // Geolocate makes a Geolocation API request
 func (c *Client) Geolocate(ctx context.Context, r *GeolocationRequest) (*GeolocationResult, error) {
-	var response struct {
-		GeolocationResult
-		Error GeolocationError
-	}
-	if err := c.postJSON(ctx, geolocationAPI, r, &response); err != nil {
-		return nil, err
-	}
-	// TODO: much more error detail available here, what do?
-	if response.Error.Code != 0 || len(response.Error.Errors) > 0 {
-		return nil, fmt.Errorf("%s", response.Error.Message)
-	}
-	return &response.GeolocationResult, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// TODO: much more error detail available here, what do?
 
 // RadioType defines mobile radio types
 type RadioType string

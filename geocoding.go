@@ -19,9 +19,7 @@ package maps
 
 import (
 	"context"
-	"errors"
 	"net/url"
-	"strings"
 )
 
 var geocodingAPI = &apiConfig{
@@ -33,98 +31,18 @@ var geocodingAPI = &apiConfig{
 
 // Geocode makes a Geocoding API request
 func (c *Client) Geocode(ctx context.Context, r *GeocodingRequest) (GeocodingResponse, error) {
-	if r.Address == "" && len(r.Components) == 0 && r.LatLng == nil {
-		return GeocodingResponse{}, errors.New("maps: address, components and LatLng are all missing")
-	}
-
-	var response struct {
-		Results []GeocodingResult `json:"results"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, geocodingAPI, r, &response); err != nil {
-		return GeocodingResponse{}, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return GeocodingResponse{}, err
-	}
-
-	return GeocodingResponse{response.Results, AddressDescriptor{}}, nil
+	_ = "STUB: not implemented"
+	return *new(GeocodingResponse), nil
 }
 
 // ReverseGeocode makes a Reverse Geocoding API request
 func (c *Client) ReverseGeocode(ctx context.Context, r *GeocodingRequest) (GeocodingResponse, error) {
+	_ = "STUB: not implemented"
 	// Since Geocode() does not allow a nil LatLng, whereas it is allowed here
-	if r.LatLng == nil && r.PlaceID == "" {
-		return GeocodingResponse{}, errors.New("maps: LatLng and PlaceID are both missing")
-	}
-
-	var response struct {
-		Results []GeocodingResult `json:"results"`
-		AddressDescriptor AddressDescriptor `json:"address_descriptor"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, geocodingAPI, r, &response); err != nil {
-		return GeocodingResponse{}, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return GeocodingResponse{}, err
-	}
-
-	return GeocodingResponse{response.Results, response.AddressDescriptor}, nil
+	return *new(GeocodingResponse), nil
 }
 
-func (r *GeocodingRequest) params() url.Values {
-	q := make(url.Values)
-
-	for k, v := range r.Custom {
-		q[k] = v
-	}
-
-	if r.Address != "" {
-		q.Set("address", r.Address)
-	}
-	var cf []string
-	for c, f := range r.Components {
-		cf = append(cf, string(c)+":"+f)
-	}
-	if len(cf) > 0 {
-		q.Set("components", strings.Join(cf, "|"))
-	}
-	if r.Bounds != nil {
-		q.Set("bounds", r.Bounds.String())
-	}
-	if r.Region != "" {
-		q.Set("region", r.Region)
-	}
-	if r.LatLng != nil {
-		q.Set("latlng", r.LatLng.String())
-	}
-	if len(r.ResultType) > 0 {
-		q.Set("result_type", strings.Join(r.ResultType, "|"))
-	}
-	if len(r.LocationType) > 0 {
-		var lt []string
-		for _, l := range r.LocationType {
-			lt = append(lt, string(l))
-		}
-		q.Set("location_type", strings.Join(lt, "|"))
-	}
-	if r.PlaceID != "" {
-		q.Set("place_id", r.PlaceID)
-	}
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-	if r.EnableAddressDescriptor == true {
-		q.Set("enable_address_descriptor", "true")
-	}
-
-	return q
-}
+func (r *GeocodingRequest) params() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
 // GeocodeAccuracy is the type of a location result from the Geocoding API.
 type GeocodeAccuracy string

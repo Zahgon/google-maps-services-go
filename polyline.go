@@ -15,7 +15,6 @@
 package maps
 
 import (
-	"bytes"
 	"io"
 )
 
@@ -26,93 +25,16 @@ type Polyline struct {
 }
 
 // DecodePolyline converts a polyline encoded string to an array of LatLng objects.
-func DecodePolyline(poly string) ([]LatLng, error) {
-	p := &Polyline{
-		Points: poly,
-	}
-	return p.Decode()
-}
+func DecodePolyline(poly string) ([]LatLng, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Decode converts this encoded Polyline to an array of LatLng objects.
-func (p *Polyline) Decode() ([]LatLng, error) {
-	input := bytes.NewBufferString(p.Points)
-
-	var lat, lng int64
-	path := make([]LatLng, 0, len(p.Points)/2)
-	for {
-		dlat, _ := decodeInt(input)
-		dlng, err := decodeInt(input)
-		if err == io.EOF {
-			return path, nil
-		}
-		if err != nil {
-			return nil, err
-		}
-
-		lat, lng = lat+dlat, lng+dlng
-		path = append(path, LatLng{
-			Lat: float64(lat) * 1e-5,
-			Lng: float64(lng) * 1e-5,
-		})
-	}
-}
+func (p *Polyline) Decode() ([]LatLng, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Encode returns a new encoded Polyline from the given path.
-func Encode(path []LatLng) string {
-	var prevLat, prevLng int64
-
-	out := new(bytes.Buffer)
-	out.Grow(len(path) * 4)
-
-	for _, point := range path {
-		lat := int64(point.Lat * 1e5)
-		lng := int64(point.Lng * 1e5)
-
-		encodeInt(lat-prevLat, out)
-		encodeInt(lng-prevLng, out)
-
-		prevLat, prevLng = lat, lng
-	}
-
-	return out.String()
-}
+func Encode(path []LatLng) string { _ = "STUB: not implemented"; return "" }
 
 // decodeInt reads an encoded int64 from the passed io.ByteReader.
-func decodeInt(r io.ByteReader) (int64, error) {
-	result := int64(0)
-	var shift uint8
-
-	for {
-		raw, err := r.ReadByte()
-		if err != nil {
-			return 0, err
-		}
-
-		b := raw - 63
-		result += int64(b&0x1f) << shift
-		shift += 5
-
-		if b < 0x20 {
-			bit := result & 1
-			result >>= 1
-			if bit != 0 {
-				result = ^result
-			}
-			return result, nil
-		}
-	}
-}
+func decodeInt(r io.ByteReader) (int64, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // encodeInt writes an encoded int64 to the passed io.ByteWriter.
-func encodeInt(v int64, w io.ByteWriter) {
-	if v < 0 {
-		v = ^(v << 1)
-	} else {
-		v <<= 1
-	}
-	for v >= 0x20 {
-		w.WriteByte((0x20 | (byte(v) & 0x1f)) + 63)
-		v >>= 5
-	}
-	w.WriteByte(byte(v) + 63)
-}
+func encodeInt(v int64, w io.ByteWriter) { _ = "STUB: not implemented"; return }

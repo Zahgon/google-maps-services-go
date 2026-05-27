@@ -31,33 +31,13 @@ type DateTime struct {
 }
 
 // Time returns the time.Time for this DateTime.
-func (dt *DateTime) Time() time.Time {
-	if dt == nil {
-		return time.Time{}
-	}
-
-	loc, err := time.LoadLocation(dt.TimeZone)
-	t := time.Unix(dt.Value, 0)
-	if err == nil && loc != nil {
-		t = t.In(loc)
-	}
-	return t
-}
+func (dt *DateTime) Time() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
 // NewDateTime builds a DateTime from the given time.Time. This will be nil
 // if time.Time is the zero time.
-func NewDateTime(t time.Time) *DateTime {
-	if t.IsZero() {
-		return nil
-	}
+func NewDateTime(t time.Time) *DateTime { _ = "STUB: not implemented"; return nil }
 
-	loc := t.Location()
-	return &DateTime{
-		Text:     t.Format(time.RFC1123), // TODO(samthor): better format
-		TimeZone: loc.String(),
-		Value:    t.UnixNano() / int64(time.Second),
-	}
-}
+// TODO(samthor): better format
 
 // Duration is the public API representation of a duration.
 type Duration struct {
@@ -69,23 +49,10 @@ type Duration struct {
 }
 
 // Duration returns the time.Duration for this internal Duration.
-func (d *Duration) Duration() time.Duration {
-	if d == nil {
-		return time.Duration(0)
-	}
-	return time.Duration(d.Value) * time.Second
-}
+func (d *Duration) Duration() time.Duration { _ = "STUB: not implemented"; return *new(time.Duration) }
 
 // NewDuration builds an internal Duration from the passed time.Duration.
-func NewDuration(d time.Duration) *Duration {
-	if d == 0 {
-		return &Duration{}
-	}
-	return &Duration{
-		Value: int64(d / time.Second),
-		Text:  d.String(),
-	}
-}
+func NewDuration(d time.Duration) *Duration { _ = "STUB: not implemented"; return nil }
 
 // Location is the Roads API+ representation of a location on the Earth. It
 // differs only in the encoded names, which are the longer forms of 'latitude'

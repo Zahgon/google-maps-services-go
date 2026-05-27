@@ -19,10 +19,7 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
 	"log"
-	"os"
-	"strings"
 
 	"github.com/kr/pretty"
 	"googlemaps.github.io/maps"
@@ -35,18 +32,9 @@ var (
 	units    = flag.String("units", "", "Whether to return speed limits in kilometers or miles per hour. This can be set to either KPH or MPH. Defaults to KPH.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -81,23 +69,7 @@ func main() {
 }
 
 // parsePath takes a location argument string and decodes it.
-func parsePath(path string, r *maps.SpeedLimitsRequest) {
-	if path != "" {
-		ls := strings.Split(path, "|")
-		for _, l := range ls {
-			ll, err := maps.ParseLatLng(l)
-			check(err)
-			r.Path = append(r.Path, ll)
-		}
-	}
-}
+func parsePath(path string, r *maps.SpeedLimitsRequest) { _ = "STUB: not implemented"; return }
 
 // parsePlacesIds takes a placesIds argument string and decodes it.
-func parsePlaceIDs(placeIDs string, r *maps.SpeedLimitsRequest) {
-	if placeIDs != "" {
-		ids := strings.Split(placeIDs, ",")
-		for _, id := range ids {
-			r.PlaceID = append(r.PlaceID, id)
-		}
-	}
-}
+func parsePlaceIDs(placeIDs string, r *maps.SpeedLimitsRequest) { _ = "STUB: not implemented"; return }

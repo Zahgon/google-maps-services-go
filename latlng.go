@@ -14,12 +14,6 @@
 
 package maps
 
-import (
-	"math"
-	"strconv"
-	"strings"
-)
-
 // LatLng represents a location on the Earth.
 type LatLng struct {
 	Lat float64 `json:"lat"`
@@ -28,43 +22,23 @@ type LatLng struct {
 
 // ParseLatLng will parse a string representation of a Lat,Lng pair.
 func ParseLatLng(location string) (LatLng, error) {
-	l := strings.Split(location, ",")
-	lat, err := strconv.ParseFloat(l[0], 64)
-	if err != nil {
-		return LatLng{}, err
-	}
-	lng, err := strconv.ParseFloat(l[1], 64)
-	if err != nil {
-		return LatLng{}, err
-	}
-	return LatLng{Lat: lat, Lng: lng}, nil
+	_ = "STUB: not implemented"
+	return *new(LatLng), nil
 }
 
 // ParseLatLngList will parse a string of | separated Lat,Lng pairs.
 func ParseLatLngList(locations string) ([]LatLng, error) {
-	result := []LatLng{}
-
-	ls := strings.Split(locations, "|")
-	for _, l := range ls {
-		ll, err := ParseLatLng(l)
-		if err != nil {
-			return []LatLng{}, err
-		}
-		result = append(result, ll)
-	}
-	return result, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (l *LatLng) String() string {
-	return strconv.FormatFloat(l.Lat, 'f', -1, 64) +
-		"," +
-		strconv.FormatFloat(l.Lng, 'f', -1, 64)
-}
+func (l *LatLng) String() string { _ = "STUB: not implemented"; return "" }
 
 // AlmostEqual returns whether this LatLng is almost equal (below epsilon) to
 // the other LatLng.
 func (l *LatLng) AlmostEqual(other *LatLng, epsilon float64) bool {
-	return math.Abs(l.Lat-other.Lat) < epsilon && math.Abs(l.Lng-other.Lng) < epsilon
+	_ = "STUB: not implemented"
+	return false
 }
 
 // LatLngBounds represents a bounded square area on the Earth.
@@ -73,6 +47,4 @@ type LatLngBounds struct {
 	SouthWest LatLng `json:"southwest"`
 }
 
-func (b *LatLngBounds) String() string {
-	return b.SouthWest.String() + "|" + b.NorthEast.String()
-}
+func (b *LatLngBounds) String() string { _ = "STUB: not implemented"; return "" }

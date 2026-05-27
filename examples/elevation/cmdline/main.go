@@ -19,10 +19,7 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
 	"log"
-	"os"
-	"strings"
 
 	"github.com/kr/pretty"
 	"googlemaps.github.io/maps"
@@ -37,18 +34,9 @@ var (
 	samples   = flag.Int("samples", 0, "specifies the number of sample points along a path for which to return elevation data.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -94,37 +82,15 @@ func main() {
 // This argument has three different forms, as per documentation at
 // https://developers.google.com/maps/documentation/elevation/#Locations
 func decodeLocations(location string) ([]maps.LatLng, error) {
-	if strings.HasPrefix(location, "enc:") {
-		return maps.DecodePolyline(location[len("enc:"):])
-	}
-
-	if strings.Contains(location, "|") {
-		return maps.ParseLatLngList(location)
-	}
-
-	// single location
-	ll, err := maps.ParseLatLng(location)
-	check(err)
-	return []maps.LatLng{ll}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// single location
 
 // decodePath takes a location argument string and decodes it.
 // This argument has two different forms, as per documentation at
 // https://developers.google.com/maps/documentation/elevation/#Paths
-func decodePath(path string) ([]maps.LatLng, error) {
-	if strings.HasPrefix(path, "enc:") {
-		return maps.DecodePolyline(path[len("enc:"):])
-	}
-	result := []maps.LatLng{}
-	if strings.Contains(path, "|") {
-		// | delimited list of locations
-		ls := strings.Split(path, "|")
-		for _, l := range ls {
-			ll, err := maps.ParseLatLng(l)
-			check(err)
-			result = append(result, ll)
-		}
-		return result, nil
-	}
-	return result, fmt.Errorf("Invalid Path argument: '%s'", path)
-}
+func decodePath(path string) ([]maps.LatLng, error) { _ = "STUB: not implemented"; return nil, nil }
+
+// | delimited list of locations

@@ -2,12 +2,11 @@ package metrics
 
 import (
 	"context"
+	"net/http"
+
 	"go.opencensus.io/stats"
 	"go.opencensus.io/stats/view"
 	"go.opencensus.io/tag"
-	"net/http"
-	"strconv"
-	"time"
 )
 
 var (
@@ -35,18 +34,14 @@ var (
 	}
 )
 
-func RegisterViews() error {
-	return view.Register(Latency, Count)
-}
+func RegisterViews() error { _ = "STUB: not implemented"; return nil }
 
 type OpenCensusReporter struct {
 }
 
 func (o OpenCensusReporter) NewRequest(name string) Request {
-	return &openCensusRequest{
-		name:  name,
-		start: time.Now().UnixNano() / int64(time.Millisecond),
-	}
+	_ = "STUB: not implemented"
+	return *new(Request)
 }
 
 type openCensusRequest struct {
@@ -55,20 +50,6 @@ type openCensusRequest struct {
 }
 
 func (o *openCensusRequest) EndRequest(ctx context.Context, err error, httpResp *http.Response, metro string) {
-	now := time.Now().UnixNano() / int64(time.Millisecond)
-	duration := now - o.start
-	errStr := ""
-	if err != nil {
-		errStr = err.Error()
-	}
-	httpCodeStr := ""
-	if httpResp != nil {
-		httpCodeStr = strconv.Itoa(httpResp.StatusCode)
-	}
-	stats.RecordWithTags(ctx, []tag.Mutator{
-		tag.Upsert(requestName, o.name),
-		tag.Upsert(apiStatus, errStr),
-		tag.Upsert(httpCode, httpCodeStr),
-		tag.Upsert(metroArea, metro),
-	}, latency_measure.M(duration))
+	_ = "STUB: not implemented"
+	return
 }

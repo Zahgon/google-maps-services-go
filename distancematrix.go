@@ -19,9 +19,7 @@ package maps
 
 import (
 	"context"
-	"errors"
 	"net/url"
-	"strings"
 	"time"
 )
 
@@ -34,78 +32,13 @@ var distanceMatrixAPI = &apiConfig{
 
 // DistanceMatrix makes a Distance Matrix API request
 func (c *Client) DistanceMatrix(ctx context.Context, r *DistanceMatrixRequest) (*DistanceMatrixResponse, error) {
-
-	if len(r.Origins) == 0 {
-		return nil, errors.New("maps: origins empty")
-	}
-	if len(r.Destinations) == 0 {
-		return nil, errors.New("maps: destinations empty")
-	}
-	if r.DepartureTime != "" && r.ArrivalTime != "" {
-		return nil, errors.New("maps: DepartureTime and ArrivalTime both specified")
-	}
-	if len(r.TransitMode) != 0 && r.Mode != TravelModeTransit {
-		return nil, errors.New("maps: TransitMode specified while Mode != TravelModeTransit")
-	}
-	if r.TransitRoutingPreference != "" && r.Mode != TravelModeTransit {
-		return nil, errors.New("maps: mode of transit '" + string(r.Mode) + "' invalid for TransitRoutingPreference")
-	}
-	if r.Mode == TravelModeTransit && r.TrafficModel != "" {
-		return nil, errors.New("maps: cannot specify transit mode and traffic model together")
-	}
-
-	var response struct {
-		commonResponse
-		DistanceMatrixResponse
-	}
-
-	if err := c.getJSON(ctx, distanceMatrixAPI, r, &response); err != nil {
-		return nil, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return nil, err
-	}
-
-	return &response.DistanceMatrixResponse, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (r *DistanceMatrixRequest) params() url.Values {
-	q := make(url.Values)
-	q.Set("origins", strings.Join(r.Origins, "|"))
-	q.Set("destinations", strings.Join(r.Destinations, "|"))
-	if r.Mode != "" {
-		q.Set("mode", string(r.Mode))
-	}
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-	if r.Avoid != "" {
-		q.Set("avoid", string(r.Avoid))
-	}
-	if r.Units != "" {
-		q.Set("units", string(r.Units))
-	}
-	if r.DepartureTime != "" {
-		q.Set("departure_time", r.DepartureTime)
-	}
-	if r.ArrivalTime != "" {
-		q.Set("arrival_time", r.ArrivalTime)
-	}
-	if r.TrafficModel != "" {
-		q.Set("traffic_model", string(r.TrafficModel))
-	}
-	if len(r.TransitMode) != 0 {
-		var transitMode []string
-		for _, t := range r.TransitMode {
-			transitMode = append(transitMode, string(t))
-		}
-		q.Set("transit_mode", strings.Join(transitMode, "|"))
-	}
-	if r.TransitRoutingPreference != "" {
-		q.Set("transit_routing_preference", string(r.TransitRoutingPreference))
-	}
-	return q
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // DistanceMatrixRequest is the request struct for Distance Matrix APi

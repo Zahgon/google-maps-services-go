@@ -19,9 +19,7 @@ package maps
 
 import (
 	"context"
-	"errors"
 	"net/url"
-	"strconv"
 	"time"
 )
 
@@ -34,35 +32,11 @@ var timezoneAPI = &apiConfig{
 
 // Timezone makes a Timezone API request
 func (c *Client) Timezone(ctx context.Context, r *TimezoneRequest) (*TimezoneResult, error) {
-	if r.Location == nil {
-		return nil, errors.New("maps: Location missing")
-	}
-
-	var response struct {
-		TimezoneResult
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, timezoneAPI, r, &response); err != nil {
-		return nil, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return nil, err
-	}
-
-	return &response.TimezoneResult, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (r *TimezoneRequest) params() url.Values {
-	q := make(url.Values)
-	q.Set("location", r.Location.String())
-	q.Set("timestamp", strconv.FormatInt(r.Timestamp.Unix(), 10))
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-	return q
-}
+func (r *TimezoneRequest) params() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
 // TimezoneRequest is the request structure for Timezone API.
 type TimezoneRequest struct {

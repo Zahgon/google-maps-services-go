@@ -15,19 +15,12 @@
 package maps
 
 import (
-	"bytes"
 	"context"
-	"encoding/base64"
-	"encoding/json"
-	"errors"
-	"fmt"
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 
 	"golang.org/x/time/rate"
-	"googlemaps.github.io/maps/internal"
 	"googlemaps.github.io/maps/metrics"
 )
 
@@ -51,9 +44,8 @@ type ClientOption func(*Client) error
 var defaultRequestsPerSecond = 50
 
 type contextKey string
-func (c contextKey) String() string {
-	return "maps " + string(c)
-}
+
+func (c contextKey) String() string { _ = "STUB: not implemented"; return "" }
 
 const (
 	ExperienceIdHeaderName = "X-GOOG-MAPS-EXPERIENCE-ID"
@@ -63,137 +55,67 @@ const (
 // NewClient constructs a new Client which can make requests to the Google Maps
 // WebService APIs.
 func NewClient(options ...ClientOption) (*Client, error) {
-	c := &Client{
-		requestsPerSecond: defaultRequestsPerSecond,
-		metricReporter:    metrics.NoOpReporter{},
-	}
-	WithHTTPClient(&http.Client{})(c)
-	for _, option := range options {
-		err := option(c)
-		if err != nil {
-			return nil, err
-		}
-	}
-	if c.apiKey == "" && (c.clientID == "" || len(c.signature) == 0) {
-		return nil, errors.New("maps: API Key or Maps for Work credentials missing")
-	}
-
-	if c.requestsPerSecond > 0 {
-		c.rateLimiter = rate.NewLimiter(rate.Limit(c.requestsPerSecond), c.requestsPerSecond)
-	}
-
-	return c, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // WithHTTPClient configures a Maps API client with a http.Client to make requests
 // over.
 func WithHTTPClient(c *http.Client) ClientOption {
-	return func(client *Client) error {
-		if _, ok := c.Transport.(*transport); !ok {
-			t := c.Transport
-			if t != nil {
-				c.Transport = &transport{Base: t}
-			} else {
-				c.Transport = &transport{Base: http.DefaultTransport}
-			}
-		}
-		client.httpClient = c
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(ClientOption)
 }
 
 // WithAPIKey configures a Maps API client with an API Key
-func WithAPIKey(apiKey string) ClientOption {
-	return func(c *Client) error {
-		c.apiKey = apiKey
-		return nil
-	}
-}
+func WithAPIKey(apiKey string) ClientOption { _ = "STUB: not implemented"; return *new(ClientOption) }
 
 // WithAPIKeyAndSignature configures a Maps API client with an API Key and
 // signature. The signature is assumed to be URL modified Base64 encoded.
 func WithAPIKeyAndSignature(apiKey, signature string) ClientOption {
-	return func(c *Client) error {
-		c.apiKey = apiKey
-		decoded, err := base64.URLEncoding.DecodeString(signature)
-		if err != nil {
-			return err
-		}
-		c.signature = decoded
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(ClientOption)
 }
 
 // ExperienceIdContext injects the experienceIds in the context, from where they will be pull out
 // in the post/get handlers. Useful if a customer uses one client instance per different experiences calls
 func ExperienceIdContext(ctx context.Context, experienceIds ...string) context.Context {
-	if ctx != nil {
-		return context.WithValue(ctx, contextExperienceId, experienceIds)
-	}
-	return ctx
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }
 
 // ExperienceIdFromContext returns experienceIds from context if presented
-func ExperienceIdFromContext(ctx context.Context) []string {
-	if experiencesId := ctx.Value(contextExperienceId); experiencesId != nil {
-		return experiencesId.([]string)
-	}
-	return nil
-}
+func ExperienceIdFromContext(ctx context.Context) []string { _ = "STUB: not implemented"; return nil }
 
 // WithBaseURL configures a Maps API client with a custom base url
-func WithBaseURL(baseURL string) ClientOption {
-	return func(c *Client) error {
-		c.baseURL = baseURL
-		return nil
-	}
-}
+func WithBaseURL(baseURL string) ClientOption { _ = "STUB: not implemented"; return *new(ClientOption) }
 
 // WithChannel configures a Maps API client with a Channel
-func WithChannel(channel string) ClientOption {
-	return func(c *Client) error {
-		c.channel = channel
-		return nil
-	}
-}
+func WithChannel(channel string) ClientOption { _ = "STUB: not implemented"; return *new(ClientOption) }
 
 // WithClientIDAndSignature configures a Maps API client for a Maps for Work
 // application. The signature is assumed to be URL modified Base64 encoded.
 func WithClientIDAndSignature(clientID, signature string) ClientOption {
-	return func(c *Client) error {
-		c.clientID = clientID
-		decoded, err := base64.URLEncoding.DecodeString(signature)
-		if err != nil {
-			return err
-		}
-		c.signature = decoded
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(ClientOption)
 }
 
 // WithRateLimit configures the rate limit for back end requests. Default is to
 // limit to 50 requests per second. A value of zero disables rate limiting.
 func WithRateLimit(requestsPerSecond int) ClientOption {
-	return func(c *Client) error {
-		c.requestsPerSecond = requestsPerSecond
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(ClientOption)
 }
 
 // WithExperienceId configures the client with an initial experience id that
 // can be changed with the `setExperienceId` method.
 func WithExperienceId(ids ...string) ClientOption {
-	return func(c *Client) error {
-		c.experienceId = ids
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(ClientOption)
 }
 
 func WithMetricReporter(reporter metrics.Reporter) ClientOption {
-	return func(c *Client) error {
-		c.metricReporter = reporter
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return *new(ClientOption)
 }
 
 type apiConfig struct {
@@ -207,129 +129,42 @@ type apiRequest interface {
 	params() url.Values
 }
 
-func (c *Client) awaitRateLimiter(ctx context.Context) error {
-	if c.rateLimiter == nil {
-		return nil
-	}
-	return c.rateLimiter.Wait(ctx)
-}
+func (c *Client) awaitRateLimiter(ctx context.Context) error { _ = "STUB: not implemented"; return nil }
 
 func (c *Client) get(ctx context.Context, config *apiConfig, apiReq apiRequest) (*http.Response, error) {
-	if err := c.awaitRateLimiter(ctx); err != nil {
-		return nil, err
-	}
-
-	host := config.host
-	if c.baseURL != "" {
-		host = c.baseURL
-	}
-	req, err := http.NewRequest("GET", host+config.path, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	c.setExperienceIdHeader(ctx, req)
-
-	q, err := c.generateAuthQuery(config.path, apiReq.params(), config.acceptsClientID, config.acceptsSignature)
-	if err != nil {
-		return nil, err
-	}
-	req.URL.RawQuery = q
-	return c.do(ctx, req)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *Client) post(ctx context.Context, config *apiConfig, apiReq interface{}) (*http.Response, error) {
-	if err := c.awaitRateLimiter(ctx); err != nil {
-		return nil, err
-	}
-
-	host := config.host
-	if c.baseURL != "" {
-		host = c.baseURL
-	}
-
-	body, err := json.Marshal(apiReq)
-	if err != nil {
-		return nil, err
-	}
-	req, err := http.NewRequest("POST", host+config.path, bytes.NewBuffer(body))
-	if err != nil {
-		return nil, err
-	}
-	req.Header.Set("Content-Type", "application/json")
-
-	c.setExperienceIdHeader(ctx, req)
-
-	q, err := c.generateAuthQuery(config.path, url.Values{}, config.acceptsClientID, config.acceptsSignature)
-	if err != nil {
-		return nil, err
-	}
-
-	req.URL.RawQuery = q
-	return c.do(ctx, req)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *Client) do(ctx context.Context, req *http.Request) (*http.Response, error) {
-	client := c.httpClient
-	if client == nil {
-		client = http.DefaultClient
-	}
-	return client.Do(req.WithContext(ctx))
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *Client) getJSON(ctx context.Context, config *apiConfig, apiReq apiRequest, resp interface{}) error {
-	requestMetrics := c.metricReporter.NewRequest(config.path)
-	httpResp, err := c.get(ctx, config, apiReq)
-	if err != nil {
-		requestMetrics.EndRequest(ctx, err, httpResp, "")
-		return err
-	}
-	defer httpResp.Body.Close()
-
-	err = json.NewDecoder(httpResp.Body).Decode(resp)
-	requestMetrics.EndRequest(ctx, err, httpResp, httpResp.Header.Get("x-goog-maps-metro-area"))
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *Client) postJSON(ctx context.Context, config *apiConfig, apiReq interface{}, resp interface{}) error {
-	requestMetrics := c.metricReporter.NewRequest(config.path)
-	httpResp, err := c.post(ctx, config, apiReq)
-	if err != nil {
-		requestMetrics.EndRequest(ctx, err, httpResp, "")
-		return err
-	}
-	defer httpResp.Body.Close()
-
-	err = json.NewDecoder(httpResp.Body).Decode(resp)
-	requestMetrics.EndRequest(ctx, err, httpResp, httpResp.Header.Get("x-goog-maps-metro-area"))
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (c *Client) setExperienceId(ids ...string) {
-	c.experienceId = ids
-}
+func (c *Client) setExperienceId(ids ...string) { _ = "STUB: not implemented"; return }
 
-func (c *Client) getExperienceId() []string {
-	return c.experienceId
-}
+func (c *Client) getExperienceId() []string { _ = "STUB: not implemented"; return nil }
 
-func (c *Client) clearExperienceId() {
-	c.experienceId = nil
-}
+func (c *Client) clearExperienceId() { _ = "STUB: not implemented"; return }
 
 func (c *Client) setExperienceIdHeader(ctx context.Context, req *http.Request) {
-	var ids []string
-	if len(c.experienceId) > 0 {
-		ids = append(ids, c.experienceId...)
-	}
-	if experiencesId := ExperienceIdFromContext(ctx); experiencesId != nil {
-		for _, v := range experiencesId {
-			ids = append(ids, v)
-		}
-	}
-	if len(ids) != 0 {
-		req.Header.Set(ExperienceIdHeaderName, strings.Join(ids, ","))
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 type binaryResponse struct {
@@ -339,33 +174,13 @@ type binaryResponse struct {
 }
 
 func (c *Client) getBinary(ctx context.Context, config *apiConfig, apiReq apiRequest) (binaryResponse, error) {
-	requestMetrics := c.metricReporter.NewRequest(config.path)
-	httpResp, err := c.get(ctx, config, apiReq)
-	if err != nil {
-		requestMetrics.EndRequest(ctx, err, httpResp, "")
-		return binaryResponse{}, err
-	}
-
-	requestMetrics.EndRequest(ctx, err, httpResp, httpResp.Header.Get("x-goog-maps-metro-area"))
-	return binaryResponse{httpResp.StatusCode, httpResp.Header.Get("Content-Type"), httpResp.Body}, nil
+	_ = "STUB: not implemented"
+	return *new(binaryResponse), nil
 }
 
 func (c *Client) generateAuthQuery(path string, q url.Values, acceptClientID bool, acceptsSignature bool) (string, error) {
-	if c.channel != "" {
-		q.Set("channel", c.channel)
-	}
-	if c.apiKey != "" {
-		q.Set("key", c.apiKey)
-		if acceptsSignature && len(c.signature) > 0 {
-			return internal.SignURL(path, c.signature, q)
-		}
-		return q.Encode(), nil
-	}
-	if acceptClientID {
-		q.Set("client", c.clientID)
-		return internal.SignURL(path, c.signature, q)
-	}
-	return "", errors.New("maps: API Key missing")
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // commonResponse contains the common response fields to most API calls inside
@@ -381,9 +196,4 @@ type commonResponse struct {
 
 // StatusError returns an error if this object has a Status different
 // from OK or ZERO_RESULTS.
-func (c *commonResponse) StatusError() error {
-	if c.Status != "OK" && c.Status != "ZERO_RESULTS" {
-		return fmt.Errorf("maps: %s - %s", c.Status, c.ErrorMessage)
-	}
-	return nil
-}
+func (c *commonResponse) StatusError() error { _ = "STUB: not implemented"; return nil }

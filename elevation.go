@@ -19,9 +19,7 @@ package maps
 
 import (
 	"context"
-	"errors"
 	"net/url"
-	"strconv"
 )
 
 var elevationAPI = &apiConfig{
@@ -33,46 +31,13 @@ var elevationAPI = &apiConfig{
 
 // Elevation makes an Elevation API request
 func (c *Client) Elevation(ctx context.Context, r *ElevationRequest) ([]ElevationResult, error) {
-
-	if len(r.Path) == 0 && len(r.Locations) == 0 {
-		return nil, errors.New("maps: Path and Locations empty")
-	}
-
-	// Sampled path request
-	if len(r.Path) > 0 && r.Samples == 0 {
-		return nil, errors.New("maps: Samples empty")
-	}
-
-	var response struct {
-		Results []ElevationResult `json:"results"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, elevationAPI, r, &response); err != nil {
-		return nil, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return nil, err
-	}
-
-	return response.Results, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (r *ElevationRequest) params() url.Values {
-	q := make(url.Values)
+// Sampled path request
 
-	if len(r.Path) > 0 {
-		q.Set("path", "enc:"+Encode(r.Path))
-		q.Set("samples", strconv.Itoa(r.Samples))
-	}
-
-	if len(r.Locations) > 0 {
-		q.Set("locations", "enc:"+Encode(r.Locations))
-	}
-
-	return q
-}
+func (r *ElevationRequest) params() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
 // ElevationRequest is the request structure for Elevation API. Either Locations or
 // Path must be set.

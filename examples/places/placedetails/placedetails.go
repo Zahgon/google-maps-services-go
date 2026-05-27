@@ -19,10 +19,6 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
-	"log"
-	"os"
-	"strings"
 
 	"github.com/kr/pretty"
 	"googlemaps.github.io/maps"
@@ -36,18 +32,9 @@ var (
 	fields    = flag.String("fields", "", "Comma seperated list of Fields")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -80,13 +67,6 @@ func main() {
 }
 
 func parseFields(fields string) ([]maps.PlaceDetailsFieldMask, error) {
-	var res []maps.PlaceDetailsFieldMask
-	for _, s := range strings.Split(fields, ",") {
-		f, err := maps.ParsePlaceDetailsFieldMask(s)
-		if err != nil {
-			return nil, err
-		}
-		res = append(res, f)
-	}
-	return res, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }

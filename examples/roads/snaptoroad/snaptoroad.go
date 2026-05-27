@@ -19,10 +19,6 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
-	"log"
-	"os"
-	"strings"
 
 	"github.com/kr/pretty"
 	"googlemaps.github.io/maps"
@@ -34,18 +30,9 @@ var (
 	interpolate = flag.Bool("interpolate", false, "Whether to interpolate a path to include all points forming the full road-geometry.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -70,15 +57,4 @@ func main() {
 }
 
 // parsePath takes a location argument string and decodes it.
-func parsePath(path string, r *maps.SnapToRoadRequest) {
-	if path != "" {
-		ls := strings.Split(path, "|")
-		for _, l := range ls {
-			ll, err := maps.ParseLatLng(l)
-			check(err)
-			r.Path = append(r.Path, ll)
-		}
-	} else {
-		usageAndExit("Path required")
-	}
-}
+func parsePath(path string, r *maps.SnapToRoadRequest) { _ = "STUB: not implemented"; return }

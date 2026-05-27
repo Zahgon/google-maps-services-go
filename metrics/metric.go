@@ -17,11 +17,14 @@ type NoOpReporter struct {
 }
 
 func (n NoOpReporter) NewRequest(name string) Request {
-	return noOpRequest{}
+	_ = "STUB: not implemented"
+	return *new(Request)
 }
 
 type noOpRequest struct {
 }
 
 func (n noOpRequest) EndRequest(ctx context.Context, err error, httpResp *http.Response, metro string) {
+	_ = "STUB: not implemented"
+	return
 }

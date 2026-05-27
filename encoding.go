@@ -18,9 +18,6 @@
 package maps
 
 import (
-	"encoding/json"
-	"net/url"
-
 	"googlemaps.github.io/maps/internal"
 )
 
@@ -39,35 +36,11 @@ type encodedLeg struct {
 
 // UnmarshalJSON implements json.Unmarshaler for Leg. This decodes the API
 // representation into types useful for Go developers.
-func (leg *Leg) UnmarshalJSON(data []byte) error {
-	x := encodedLeg{}
-	err := json.Unmarshal(data, &x)
-	if err != nil {
-		return err
-	}
-	*leg = Leg(x.safeLeg)
-
-	leg.Duration = x.EncDuration.Duration()
-	leg.DurationInTraffic = x.EncDurationInTraffic.Duration()
-	leg.ArrivalTime = x.EncArrivalTime.Time()
-	leg.DepartureTime = x.EncDepartureTime.Time()
-
-	return nil
-}
+func (leg *Leg) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 // MarshalJSON implements json.Marshaler for Leg. This encodes Go types back to
 // the API representation.
-func (leg *Leg) MarshalJSON() ([]byte, error) {
-	x := encodedLeg{}
-	x.safeLeg = safeLeg(*leg)
-
-	x.EncDuration = internal.NewDuration(leg.Duration)
-	x.EncDurationInTraffic = internal.NewDuration(leg.DurationInTraffic)
-	x.EncArrivalTime = internal.NewDateTime(leg.ArrivalTime)
-	x.EncDepartureTime = internal.NewDateTime(leg.DepartureTime)
-
-	return json.Marshal(x)
-}
+func (leg *Leg) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // safeStep is a raw version of Step that does not have custom encoding or
 // decoding methods applied.
@@ -81,29 +54,11 @@ type encodedStep struct {
 
 // UnmarshalJSON implements json.Unmarshaler for Step. This decodes the API
 // representation into types useful for Go developers.
-func (step *Step) UnmarshalJSON(data []byte) error {
-	x := encodedStep{}
-	err := json.Unmarshal(data, &x)
-	if err != nil {
-		return err
-	}
-	*step = Step(x.safeStep)
-
-	step.Duration = x.EncDuration.Duration()
-
-	return nil
-}
+func (step *Step) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 // MarshalJSON implements json.Marshaler for Step. This encodes Go types back to
 // the API representation.
-func (step *Step) MarshalJSON() ([]byte, error) {
-	x := encodedStep{}
-	x.safeStep = safeStep(*step)
-
-	x.EncDuration = internal.NewDuration(step.Duration)
-
-	return json.Marshal(x)
-}
+func (step *Step) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // safeTransitDetails is a raw version of TransitDetails that does not have
 // custom encoding or decoding methods applied.
@@ -120,29 +75,15 @@ type encodedTransitDetails struct {
 // UnmarshalJSON implements json.Unmarshaler for TransitDetails. This decodes
 // the API representation into types useful for Go developers.
 func (transitDetails *TransitDetails) UnmarshalJSON(data []byte) error {
-	x := encodedTransitDetails{}
-	err := json.Unmarshal(data, &x)
-	if err != nil {
-		return err
-	}
-	*transitDetails = TransitDetails(x.safeTransitDetails)
-
-	transitDetails.ArrivalTime = x.EncArrivalTime.Time()
-	transitDetails.DepartureTime = x.EncDepartureTime.Time()
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // MarshalJSON implements json.Marshaler for TransitDetails. This encodes Go
 // types back to the API representation.
 func (transitDetails *TransitDetails) MarshalJSON() ([]byte, error) {
-	x := encodedTransitDetails{}
-	x.safeTransitDetails = safeTransitDetails(*transitDetails)
-
-	x.EncArrivalTime = internal.NewDateTime(transitDetails.ArrivalTime)
-	x.EncDepartureTime = internal.NewDateTime(transitDetails.DepartureTime)
-
-	return json.Marshal(x)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // safeTransitLine is the raw version of TransitLine that does not have custom
@@ -160,35 +101,15 @@ type encodedTransitLine struct {
 // UnmarshalJSON imlpements json.Unmarshaler for TransitLine. This decodes the
 // API representation into types useful for Go developers.
 func (transitLine *TransitLine) UnmarshalJSON(data []byte) error {
-	x := encodedTransitLine{}
-	err := json.Unmarshal(data, &x)
-	if err != nil {
-		return err
-	}
-	*transitLine = TransitLine(x.safeTransitLine)
-
-	transitLine.URL, err = url.Parse(x.EncURL)
-	if err != nil {
-		return err
-	}
-	transitLine.Icon, err = url.Parse(x.EncIcon)
-	if err != nil {
-		return err
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // MarshalJSON implements json.Marshaler for TransitLine. This encodes Go
 // types back to the API representation.
 func (transitLine *TransitLine) MarshalJSON() ([]byte, error) {
-	x := encodedTransitLine{}
-	x.safeTransitLine = safeTransitLine(*transitLine)
-
-	x.EncURL = transitLine.URL.String()
-	x.EncIcon = transitLine.Icon.String()
-
-	return json.Marshal(x)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // safeTransitAgency is the raw version of TransitAgency that does not have
@@ -205,30 +126,15 @@ type encodedTransitAgency struct {
 // UnmarshalJSON imlpements json.Unmarshaler for TransitAgency. This decodes the
 // API representation into types useful for Go developers.
 func (transitAgency *TransitAgency) UnmarshalJSON(data []byte) error {
-	x := encodedTransitAgency{}
-	err := json.Unmarshal(data, &x)
-	if err != nil {
-		return err
-	}
-	*transitAgency = TransitAgency(x.safeTransitAgency)
-
-	transitAgency.URL, err = url.Parse(x.EncURL)
-	if err != nil {
-		return err
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // MarshalJSON implements json.Marshaler for TransitAgency. This encodes Go
 // types back to the API representation.
 func (transitAgency *TransitAgency) MarshalJSON() ([]byte, error) {
-	x := encodedTransitAgency{}
-	x.safeTransitAgency = safeTransitAgency(*transitAgency)
-
-	x.EncURL = transitAgency.URL.String()
-
-	return json.Marshal(x)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // safeTransitLineVehicle is the raw version of TransitLineVehicle that does not
@@ -245,30 +151,15 @@ type encodedTransitLineVehicle struct {
 // UnmarshalJSON imlpements json.Unmarshaler for TransitLineVehicle. This
 // decodes the API representation into types useful for Go developers.
 func (transitLineVehicle *TransitLineVehicle) UnmarshalJSON(data []byte) error {
-	x := encodedTransitLineVehicle{}
-	err := json.Unmarshal(data, &x)
-	if err != nil {
-		return err
-	}
-	*transitLineVehicle = TransitLineVehicle(x.safeTransitLineVehicle)
-
-	transitLineVehicle.Icon, err = url.Parse(x.EncIcon)
-	if err != nil {
-		return err
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // MarshalJSON implements json.Marshaler for TransitLineVehicle. This encodes
 // Go types back to the API representation.
 func (transitLineVehicle *TransitLineVehicle) MarshalJSON() ([]byte, error) {
-	x := encodedTransitLineVehicle{}
-	x.safeTransitLineVehicle = safeTransitLineVehicle(*transitLineVehicle)
-
-	x.EncIcon = transitLineVehicle.Icon.String()
-
-	return json.Marshal(x)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // safeDistanceMatrixElement is a raw version of DistanceMatrixElement that
@@ -286,29 +177,15 @@ type encodedDistanceMatrixElement struct {
 // UnmarshalJSON implements json.Unmarshaler for DistanceMatrixElement. This
 // decodes the API representation into types useful for Go developers.
 func (dme *DistanceMatrixElement) UnmarshalJSON(data []byte) error {
-	x := encodedDistanceMatrixElement{}
-	err := json.Unmarshal(data, &x)
-	if err != nil {
-		return err
-	}
-	*dme = DistanceMatrixElement(x.safeDistanceMatrixElement)
-
-	dme.Duration = x.EncDuration.Duration()
-	dme.DurationInTraffic = x.EncDurationInTraffic.Duration()
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // MarshalJSON implements json.Marshaler for DistanceMatrixElement. This encodes
 // Go types back to the API representation.
 func (dme *DistanceMatrixElement) MarshalJSON() ([]byte, error) {
-	x := encodedDistanceMatrixElement{}
-	x.safeDistanceMatrixElement = safeDistanceMatrixElement(*dme)
-
-	x.EncDuration = internal.NewDuration(dme.Duration)
-	x.EncDurationInTraffic = internal.NewDuration(dme.DurationInTraffic)
-
-	return json.Marshal(x)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // safeSnappedPoint is a raw version of SnappedPoint that does not have custom
@@ -324,28 +201,8 @@ type encodedSnappedPoint struct {
 
 // UnmarshalJSON implements json.Unmarshaler for SnappedPoint. This decode the
 // API representation into types useful for Go developers.
-func (sp *SnappedPoint) UnmarshalJSON(data []byte) error {
-	x := encodedSnappedPoint{}
-	err := json.Unmarshal(data, &x)
-	if err != nil {
-		return err
-	}
-	*sp = SnappedPoint(x.safeSnappedPoint)
-
-	sp.Location.Lat = x.EncLocation.Latitude
-	sp.Location.Lng = x.EncLocation.Longitude
-
-	return nil
-}
+func (sp *SnappedPoint) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 // MarshalJSON implements json.Marshaler for SnappedPoint. This encodes Go
 // types back to the API representation.
-func (sp *SnappedPoint) MarshalJSON() ([]byte, error) {
-	x := encodedSnappedPoint{}
-	x.safeSnappedPoint = safeSnappedPoint(*sp)
-
-	x.EncLocation.Latitude = sp.Location.Lat
-	x.EncLocation.Longitude = sp.Location.Lng
-
-	return json.Marshal(x)
-}
+func (sp *SnappedPoint) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }

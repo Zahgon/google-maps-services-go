@@ -19,9 +19,6 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
-	"log"
-	"os"
 	"strings"
 
 	"github.com/kr/pretty"
@@ -45,18 +42,9 @@ var (
 	trafficModel             = flag.String("traffic_model", "", "Specifies the assumptions to use when calculating time in traffic.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -98,96 +86,33 @@ func main() {
 	pretty.Println(resp)
 }
 
-func lookupMode(mode string, r *maps.DistanceMatrixRequest) {
-	switch mode {
-	case "driving":
-		r.Mode = maps.TravelModeDriving
-	case "walking":
-		r.Mode = maps.TravelModeWalking
-	case "bicycling":
-		r.Mode = maps.TravelModeBicycling
-	case "transit":
-		r.Mode = maps.TravelModeTransit
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown mode %s", mode)
-	}
-}
+func lookupMode(mode string, r *maps.DistanceMatrixRequest) { _ = "STUB: not implemented"; return }
 
-func lookupAvoid(avoid string, r *maps.DistanceMatrixRequest) {
-	switch avoid {
-	case "tolls":
-		r.Avoid = maps.AvoidTolls
-	case "highways":
-		r.Avoid = maps.AvoidHighways
-	case "ferries":
-		r.Avoid = maps.AvoidFerries
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown avoid restriction %s", avoid)
-	}
-}
+// ignore
 
-func lookupUnits(units string, r *maps.DistanceMatrixRequest) {
-	switch units {
-	case "metric":
-		r.Units = maps.UnitsMetric
-	case "imperial":
-		r.Units = maps.UnitsImperial
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown units %s", units)
-	}
-}
+func lookupAvoid(avoid string, r *maps.DistanceMatrixRequest) { _ = "STUB: not implemented"; return }
+
+// ignore
+
+func lookupUnits(units string, r *maps.DistanceMatrixRequest) { _ = "STUB: not implemented"; return }
+
+// ignore
 
 func lookupTransitMode(transitMode string, r *maps.DistanceMatrixRequest) {
-	if transitMode != "" {
-		for _, m := range strings.Split(transitMode, "|") {
-			switch m {
-			case "bus":
-				r.TransitMode = append(r.TransitMode, maps.TransitModeBus)
-			case "subway":
-				r.TransitMode = append(r.TransitMode, maps.TransitModeSubway)
-			case "train":
-				r.TransitMode = append(r.TransitMode, maps.TransitModeTrain)
-			case "tram":
-				r.TransitMode = append(r.TransitMode, maps.TransitModeTram)
-			case "rail":
-				r.TransitMode = append(r.TransitMode, maps.TransitModeRail)
-			default:
-				log.Fatalf("Unknown transit_mode %s", m)
-			}
-		}
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func lookupTransitRoutingPreference(transitRoutingPreference string, r *maps.DistanceMatrixRequest) {
-	switch transitRoutingPreference {
-	case "fewer_transfers":
-		r.TransitRoutingPreference = maps.TransitRoutingPreferenceFewerTransfers
-	case "less_walking":
-		r.TransitRoutingPreference = maps.TransitRoutingPreferenceLessWalking
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown transit routing preference %s", transitRoutingPreference)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
+// ignore
+
 func lookupTrafficModel(trafficModel string, r *maps.DistanceMatrixRequest) {
-	switch trafficModel {
-	case "best_guess":
-		r.TrafficModel = maps.TrafficModelBestGuess
-	case "pessimistic":
-		r.TrafficModel = maps.TrafficModelPessimistic
-	case "optimistic":
-		r.TrafficModel = maps.TrafficModelOptimistic
-	case "":
-		// ignore
-	default:
-		log.Fatalf("Unknown traffic_model %s", trafficModel)
-	}
+	_ = "STUB: not implemented"
+	return
 }
+
+// ignore

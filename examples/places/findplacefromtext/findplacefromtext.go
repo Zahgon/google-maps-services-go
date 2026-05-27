@@ -18,10 +18,6 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
-	"log"
-	"os"
-	"strings"
 
 	"github.com/kr/pretty"
 	"googlemaps.github.io/maps"
@@ -40,18 +36,9 @@ var (
 	northeast    = flag.String("northeast", "", "The North East latitude/longitude for location bias rectangle. This must be specified as latitude,longitude.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -106,26 +93,11 @@ func main() {
 }
 
 func parseFields(fields string) ([]maps.PlaceSearchFieldMask, error) {
-	var res []maps.PlaceSearchFieldMask
-	for _, s := range strings.Split(fields, ",") {
-		f, err := maps.ParsePlaceSearchFieldMask(s)
-		if err != nil {
-			return nil, err
-		}
-		res = append(res, f)
-	}
-	return res, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func parseInputType(inputType string) maps.FindPlaceFromTextInputType {
-	var it maps.FindPlaceFromTextInputType
-	switch inputType {
-	case "textquery":
-		it = maps.FindPlaceFromTextInputTypeTextQuery
-	case "phonenumber":
-		it = maps.FindPlaceFromTextInputTypePhoneNumber
-	default:
-		usageAndExit(fmt.Sprintf("Unknown input type: '%s'", inputType))
-	}
-	return it
+	_ = "STUB: not implemented"
+	return *new(maps.FindPlaceFromTextInputType)
 }

@@ -16,14 +16,8 @@ package maps
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"image"
-	"io/ioutil"
-	"net/http"
 	"net/url"
-	"strconv"
-	"strings"
 
 	_ "image/jpeg" // Loaded for image decoder
 	_ "image/png"  // Loaded for image decoder
@@ -109,23 +103,7 @@ type CustomIcon struct {
 	Scale int
 }
 
-func (c CustomIcon) String() string {
-	var r []string
-
-	if c.IconURL != "" {
-		r = append(r, fmt.Sprintf("icon:%s", c.IconURL))
-	}
-
-	if c.Anchor != "" {
-		r = append(r, fmt.Sprintf("anchor:%s", c.Anchor))
-	}
-
-	if c.Scale != 0 {
-		r = append(r, fmt.Sprintf("scale:%d", c.Scale))
-	}
-
-	return strings.Join(r, "|")
-}
+func (c CustomIcon) String() string { _ = "STUB: not implemented"; return "" }
 
 // Marker is a Map pin
 type Marker struct {
@@ -145,34 +123,7 @@ type Marker struct {
 	LocationAddress string
 }
 
-func (m Marker) String() string {
-	var r []string
-
-	if m.CustomIcon != (CustomIcon{}) {
-		r = append(r, m.CustomIcon.String())
-	} else {
-		if m.Color != "" {
-			r = append(r, fmt.Sprintf("color:%s", m.Color))
-		}
-
-		if m.Label != "" {
-			r = append(r, fmt.Sprintf("label:%s", m.Label))
-		}
-
-		if m.Size != "" {
-			r = append(r, fmt.Sprintf("size:%s", m.Size))
-		}
-	}
-
-	for _, l := range m.Location {
-		r = append(r, l.String())
-	}
-	if m.LocationAddress != "" {
-		r = append(r, m.LocationAddress)
-	}
-
-	return strings.Join(r, "|")
-}
+func (m Marker) String() string { _ = "STUB: not implemented"; return "" }
 
 // Path defines a single path of two or more connected points to overlay on the image
 // at specified locations
@@ -192,42 +143,7 @@ type Path struct {
 	Location []LatLng
 }
 
-func (p Path) String() string {
-	var r []string
-
-	if p.Color != "" {
-		r = append(r, fmt.Sprintf("color:%s", p.Color))
-	}
-
-	if p.FillColor != "" {
-		r = append(r, fmt.Sprintf("fillcolor:%s", p.FillColor))
-	}
-
-	if p.Weight != 0 {
-		r = append(r, fmt.Sprintf("weight:%d", p.Weight))
-	}
-
-	if p.Geodesic {
-		r = append(r, "geodesic:true")
-	}
-
-	if len(p.Location) == 0 {
-		return strings.Join(r, "|")
-	}
-
-	encodedLocationString := fmt.Sprintf("enc:%s", Encode(p.Location))
-	latLngsToString := make([]string, len(p.Location))
-	for i, l := range p.Location {
-		latLngsToString[i] = l.String()
-	}
-	locationString := strings.Join(latLngsToString, "|")
-	if len(locationString) > len(encodedLocationString) {
-		r = append(r, encodedLocationString)
-	} else {
-		r = append(r, latLngsToString...)
-	}
-	return strings.Join(r, "|")
-}
+func (p Path) String() string { _ = "STUB: not implemented"; return "" }
 
 // StaticMapRequest is the functional options struct for staticMap.Get
 type StaticMapRequest struct {
@@ -268,86 +184,10 @@ type StaticMapRequest struct {
 	MapStyles []string
 }
 
-func (r *StaticMapRequest) params() url.Values {
-	q := make(url.Values)
-
-	if r.Center != "" {
-		q.Set("center", r.Center)
-	}
-
-	if r.Zoom > 0 {
-		q.Set("zoom", strconv.Itoa(r.Zoom))
-	}
-	if r.Size != "" {
-		q.Set("size", r.Size)
-	}
-	if r.Scale > 0 {
-		q.Set("scale", strconv.Itoa(r.Scale))
-	}
-	if r.Format != "" {
-		q.Set("format", string(r.Format))
-	}
-
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-
-	if r.Region != "" {
-		q.Set("region", r.Region)
-	}
-	if r.MapType != "" {
-		q.Set("maptype", string(r.MapType))
-	}
-	if r.MapId != "" {
-		q.Set("map_id", r.MapId)
-	}
-
-	for _, m := range r.Markers {
-		q.Add("markers", m.String())
-	}
-
-	for _, ps := range r.Paths {
-		q.Add("path", ps.String())
-	}
-
-	if len(r.Visible) > 0 {
-		t := make([]string, len(r.Visible))
-		for i, l := range r.Visible {
-			t[i] = l.String()
-		}
-		q.Set("visible", strings.Join(t, "|"))
-	}
-
-	for _, style := range r.MapStyles {
-		q.Add("style", style)
-	}
-
-	return q
-}
+func (r *StaticMapRequest) params() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
 // StaticMap makes a StaticMap API request.
 func (c *Client) StaticMap(ctx context.Context, r *StaticMapRequest) (image.Image, error) {
-	if len(r.Markers) == 0 && r.Center == "" && r.Zoom == 0 {
-		return nil, errors.New("maps: Center & Zoom required if Markers empty")
-	}
-	if r.Size == "" {
-		return nil, errors.New("maps: Size empty")
-	}
-
-	resp, err := c.getBinary(ctx, staticMapAPI, r)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.data.Close()
-
-	if resp.statusCode != http.StatusOK {
-		b, err := ioutil.ReadAll(resp.data)
-		if err != nil {
-			return nil, err
-		}
-		return nil, fmt.Errorf("Maps Static API: %d - %s", resp.statusCode, b)
-	}
-
-	img, _, err := image.Decode(resp.data)
-	return img, err
+	_ = "STUB: not implemented"
+	return *new(image.Image), nil
 }

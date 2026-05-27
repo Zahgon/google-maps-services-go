@@ -16,14 +16,9 @@ package maps
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"image"
 	"io"
-	"net/http"
 	"net/url"
-	"strconv"
-	"strings"
 
 	"github.com/google/uuid"
 
@@ -42,94 +37,15 @@ var placesNearbySearchAPI = &apiConfig{
 // your search request by supplying keywords or specifying the type of place you are
 // searching for.
 func (c *Client) NearbySearch(ctx context.Context, r *NearbySearchRequest) (PlacesSearchResponse, error) {
-
-	if r.PageToken == "" {
-		if r.Location == nil {
-			return PlacesSearchResponse{}, errors.New("maps: Location and PageToken both missing")
-		}
-
-		// Radius is required, unless rank by distance, in which case it isn't allowed.
-
-		if r.Radius == 0 && r.RankBy != RankByDistance {
-			return PlacesSearchResponse{}, errors.New("maps: Radius and PageToken both missing")
-		}
-
-		if r.Radius > 0 && r.RankBy == RankByDistance {
-			return PlacesSearchResponse{}, errors.New("maps: Radius specified with RankByDistance")
-		}
-
-		if r.RankBy == RankByDistance && r.Keyword == "" && r.Name == "" && r.Type == "" {
-			return PlacesSearchResponse{}, errors.New("maps: RankBy=distance and Keyword, Name and Type are missing")
-		}
-	}
-
-	var response struct {
-		Results          []PlacesSearchResult `json:"results,omitempty"`
-		HTMLAttributions []string             `json:"html_attributions,omitempty"`
-		NextPageToken    string               `json:"next_page_token,omitempty"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, placesNearbySearchAPI, r, &response); err != nil {
-		return PlacesSearchResponse{}, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return PlacesSearchResponse{}, err
-	}
-
-	return PlacesSearchResponse{response.Results, response.HTMLAttributions, response.NextPageToken}, nil
-
+	_ = "STUB: not implemented"
+	return *new(PlacesSearchResponse), nil
 }
 
+// Radius is required, unless rank by distance, in which case it isn't allowed.
+
 func (r *NearbySearchRequest) params() url.Values {
-	q := make(url.Values)
-
-	if r.Location != nil {
-		q.Set("location", r.Location.String())
-	}
-
-	if r.Radius != 0 {
-		q.Set("radius", fmt.Sprint(r.Radius))
-	}
-
-	if r.Keyword != "" {
-		q.Set("keyword", r.Keyword)
-	}
-
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-
-	if r.MinPrice != "" {
-		q.Set("minprice", string(r.MinPrice))
-	}
-
-	if r.MaxPrice != "" {
-		q.Set("maxprice", string(r.MaxPrice))
-	}
-
-	if r.Name != "" {
-		q.Set("name", r.Name)
-	}
-
-	if r.OpenNow {
-		q.Set("opennow", "true")
-	}
-
-	if r.RankBy != "" {
-		q.Set("rankby", string(r.RankBy))
-	}
-
-	if r.Type != "" {
-		q.Set("type", string(r.Type))
-	}
-
-	if r.PageToken != "" {
-		q.Set("pagetoken", r.PageToken)
-	}
-
-	return q
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // NearbySearchRequest is the functional options struct for NearbySearch
@@ -181,76 +97,11 @@ var placesTextSearchAPI = &apiConfig{
 
 // TextSearch issues the Places API Text Search request and retrieves the Response
 func (c *Client) TextSearch(ctx context.Context, r *TextSearchRequest) (PlacesSearchResponse, error) {
-
-	if r.Query == "" && r.PageToken == "" && r.Type == "" {
-		return PlacesSearchResponse{}, errors.New("maps: Query, PageToken and Type are all missing")
-	}
-
-	if r.Location != nil && r.Radius == 0 {
-		return PlacesSearchResponse{}, errors.New("maps: Radius missing, required with Location")
-	}
-
-	var response struct {
-		Results          []PlacesSearchResult `json:"results,omitempty"`
-		HTMLAttributions []string             `json:"html_attributions,omitempty"`
-		NextPageToken    string               `json:"next_page_token,omitempty"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, placesTextSearchAPI, r, &response); err != nil {
-		return PlacesSearchResponse{}, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return PlacesSearchResponse{}, err
-	}
-
-	return PlacesSearchResponse{response.Results, response.HTMLAttributions, response.NextPageToken}, nil
+	_ = "STUB: not implemented"
+	return *new(PlacesSearchResponse), nil
 }
 
-func (r *TextSearchRequest) params() url.Values {
-	q := make(url.Values)
-
-	q.Set("query", r.Query)
-
-	if r.Location != nil {
-		q.Set("location", r.Location.String())
-	}
-
-	if r.Radius != 0 {
-		q.Set("radius", fmt.Sprint(r.Radius))
-	}
-
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-
-	if r.MinPrice != "" {
-		q.Set("minprice", string(r.MinPrice))
-	}
-
-	if r.MaxPrice != "" {
-		q.Set("maxprice", string(r.MaxPrice))
-	}
-
-	if r.OpenNow {
-		q.Set("opennow", "true")
-	}
-
-	if r.Type != "" {
-		q.Set("type", string(r.Type))
-	}
-
-	if r.PageToken != "" {
-		q.Set("pagetoken", r.PageToken)
-	}
-
-	if r.Region != "" {
-		q.Set("region", r.Region)
-	}
-
-	return q
-}
+func (r *TextSearchRequest) params() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
 // TextSearchRequest is the functional options struct for TextSearch
 type TextSearchRequest struct {
@@ -356,59 +207,13 @@ var placeDetailsAPI = &apiConfig{
 
 // PlaceDetails issues the Places API Place Details request and retrieves the response
 func (c *Client) PlaceDetails(ctx context.Context, r *PlaceDetailsRequest) (PlaceDetailsResult, error) {
-
-	if r.PlaceID == "" {
-		return PlaceDetailsResult{}, errors.New("maps: PlaceID missing")
-	}
-
-	var response struct {
-		Result           PlaceDetailsResult `json:"result,omitempty"`
-		HTMLAttributions []string           `json:"html_attributions,omitempty"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, placeDetailsAPI, r, &response); err != nil {
-		return PlaceDetailsResult{}, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return PlaceDetailsResult{}, err
-	}
-
-	response.Result.HTMLAttributions = response.HTMLAttributions
-	return response.Result, nil
+	_ = "STUB: not implemented"
+	return *new(PlaceDetailsResult), nil
 }
 
 func (r *PlaceDetailsRequest) params() url.Values {
-	q := make(url.Values)
-
-	q.Set("placeid", r.PlaceID)
-
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-
-	if len(r.Fields) > 0 {
-		q.Set("fields", strings.Join(placeDetailsFieldMasksAsStringArray(r.Fields), ","))
-	}
-
-	if st := uuid.UUID(r.SessionToken).String(); st != "00000000-0000-0000-0000-000000000000" {
-		q.Set("sessiontoken", st)
-	}
-
-	if r.Region != "" {
-		q.Set("region", r.Region)
-	}
-
-	if r.ReviewsNoTranslations {
-		q.Set("reviews_no_translations", "true")
-	}
-
-	if r.ReviewsSort != "" {
-		q.Set("reviews_sort", r.ReviewsSort)
-	}
-
-	return q
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // PlaceDetailsRequest is the functional options struct for PlaceDetails
@@ -630,49 +435,13 @@ var placesQueryAutocompleteAPI = &apiConfig{
 // QueryAutocomplete issues the Places API Query Autocomplete request and retrieves
 // the response
 func (c *Client) QueryAutocomplete(ctx context.Context, r *QueryAutocompleteRequest) (AutocompleteResponse, error) {
-
-	if r.Input == "" {
-		return AutocompleteResponse{}, errors.New("maps: Input missing")
-	}
-
-	var response struct {
-		Predictions []AutocompletePrediction `json:"predictions,omitempty"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, placesQueryAutocompleteAPI, r, &response); err != nil {
-		return AutocompleteResponse{}, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return AutocompleteResponse{}, err
-	}
-
-	return AutocompleteResponse{response.Predictions}, nil
+	_ = "STUB: not implemented"
+	return *new(AutocompleteResponse), nil
 }
 
 func (r *QueryAutocompleteRequest) params() url.Values {
-	q := make(url.Values)
-
-	q.Set("input", r.Input)
-
-	if r.Offset > 0 {
-		q.Set("offset", strconv.FormatUint(uint64(r.Offset), 10))
-	}
-
-	if r.Location != nil {
-		q.Set("location", r.Location.String())
-	}
-
-	if r.Radius > 0 {
-		q.Set("radius", strconv.FormatUint(uint64(r.Radius), 10))
-	}
-
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-
-	return q
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // QueryAutocompleteRequest is the functional options struct for Query Autocomplete
@@ -760,77 +529,13 @@ var placesPlaceAutocompleteAPI = &apiConfig{
 // PlaceAutocomplete issues the Places API Place Autocomplete request and retrieves
 // the response
 func (c *Client) PlaceAutocomplete(ctx context.Context, r *PlaceAutocompleteRequest) (AutocompleteResponse, error) {
-
-	if r.Input == "" {
-		return AutocompleteResponse{}, errors.New("maps: Input missing")
-	}
-
-	var response struct {
-		Predictions []AutocompletePrediction `json:"predictions,omitempty"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, placesPlaceAutocompleteAPI, r, &response); err != nil {
-		return AutocompleteResponse{}, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return AutocompleteResponse{}, err
-	}
-
-	return AutocompleteResponse{response.Predictions}, nil
+	_ = "STUB: not implemented"
+	return *new(AutocompleteResponse), nil
 }
 
 func (r *PlaceAutocompleteRequest) params() url.Values {
-	q := make(url.Values)
-
-	q.Set("input", r.Input)
-
-	if st := uuid.UUID(r.SessionToken).String(); st != "00000000-0000-0000-0000-000000000000" {
-		q.Set("sessiontoken", st)
-	}
-
-	if r.Offset > 0 {
-		q.Set("offset", strconv.FormatUint(uint64(r.Offset), 10))
-	}
-
-	if r.Location != nil {
-		q.Set("location", r.Location.String())
-	}
-
-	if r.Origin != nil {
-		q.Set("origin", r.Origin.String())
-	}
-
-	if r.Radius > 0 {
-		q.Set("radius", strconv.FormatUint(uint64(r.Radius), 10))
-	}
-
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-
-	if r.Types != "" {
-		q.Set("types", string(r.Types))
-	}
-
-	if r.StrictBounds {
-		q.Set("strictbounds", "true")
-	}
-
-	var cf []string
-	for c, f := range r.Components {
-		fc := make([]string, len(f))
-		for i, v := range f {
-			fc[i] = string(c) + ":" + v
-		}
-		cf = append(cf, strings.Join(fc, "|"))
-	}
-	if len(cf) > 0 {
-		q.Set("components", strings.Join(cf, "|"))
-	}
-
-	return q
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // PlaceAutocompleteSessionToken is a session token for Place Autocomplete.
@@ -838,7 +543,8 @@ type PlaceAutocompleteSessionToken uuid.UUID
 
 // NewPlaceAutocompleteSessionToken constructs a new Place Autocomplete session token.
 func NewPlaceAutocompleteSessionToken() PlaceAutocompleteSessionToken {
-	return PlaceAutocompleteSessionToken(uuid.New())
+	_ = "STUB: not implemented"
+	return *new(PlaceAutocompleteSessionToken)
 }
 
 // PlaceAutocompleteRequest is the functional options struct for Place Autocomplete
@@ -885,42 +591,11 @@ var placesPhotoAPI = &apiConfig{
 
 // PlacePhoto issues the Places API Photo request and retrieves the response
 func (c *Client) PlacePhoto(ctx context.Context, r *PlacePhotoRequest) (PlacePhotoResponse, error) {
-
-	if r.PhotoReference == "" {
-		return PlacePhotoResponse{}, errors.New("maps: PhotoReference missing")
-	}
-
-	if r.MaxHeight == 0 && r.MaxWidth == 0 {
-		return PlacePhotoResponse{}, errors.New("maps: both MaxHeight & MaxWidth missing")
-	}
-
-	resp, err := c.getBinary(ctx, placesPhotoAPI, r)
-	if err != nil {
-		return PlacePhotoResponse{}, err
-	}
-
-	if resp.statusCode == http.StatusForbidden {
-		return PlacePhotoResponse{}, errors.New("maps: request exceeds your available quota")
-	}
-
-	return PlacePhotoResponse{resp.contentType, resp.data}, nil
+	_ = "STUB: not implemented"
+	return *new(PlacePhotoResponse), nil
 }
 
-func (r *PlacePhotoRequest) params() url.Values {
-	q := make(url.Values)
-
-	q.Set("photoreference", r.PhotoReference)
-
-	if r.MaxHeight > 0 {
-		q.Set("maxheight", strconv.FormatUint(uint64(r.MaxHeight), 10))
-	}
-
-	if r.MaxWidth > 0 {
-		q.Set("maxwidth", strconv.FormatUint(uint64(r.MaxWidth), 10))
-	}
-
-	return q
-}
+func (r *PlacePhotoRequest) params() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
 // PlacePhotoRequest is the functional options struct for Places Photo API
 type PlacePhotoRequest struct {
@@ -946,12 +621,8 @@ type PlacePhotoResponse struct {
 
 // Image will read and close  response.Data and return it as an image.
 func (resp *PlacePhotoResponse) Image() (image.Image, error) {
-	defer resp.Data.Close()
-	if resp.ContentType != "image/jpeg" {
-		return nil, errors.New("Image of unknown format: " + resp.ContentType)
-	}
-	img, _, err := image.Decode(resp.Data)
-	return img, err
+	_ = "STUB: not implemented"
+	return *new(image.Image), nil
 }
 
 // FindPlaceFromTextInputType is the different types of inputs.
@@ -976,18 +647,8 @@ const (
 
 // ParseFindPlaceFromTextLocationBiasType will parse a string to a FindPlaceFromTextLocationBiasType
 func ParseFindPlaceFromTextLocationBiasType(locationBias string) (FindPlaceFromTextLocationBiasType, error) {
-	t := strings.ToLower(locationBias)
-	switch t {
-	case "ipbias":
-		return FindPlaceFromTextLocationBiasIP, nil
-	case "point":
-		return FindPlaceFromTextLocationBiasPoint, nil
-	case "circle":
-		return FindPlaceFromTextLocationBiasCircular, nil
-	case "rectangle":
-		return FindPlaceFromTextLocationBiasRectangular, nil
-	}
-	return FindPlaceFromTextLocationBiasType(""), fmt.Errorf("Unknown FindPlaceFromTextLocationBiasType \"%v\"", locationBias)
+	_ = "STUB: not implemented"
+	return *new(FindPlaceFromTextLocationBiasType), nil
 }
 
 // FindPlaceFromTextRequest is the options struct for Find Place From Text API
@@ -1026,34 +687,8 @@ type FindPlaceFromTextRequest struct {
 }
 
 func (r *FindPlaceFromTextRequest) params() url.Values {
-	q := make(url.Values)
-
-	q.Set("input", r.Input)
-
-	q.Set("inputtype", string(r.InputType))
-
-	if len(r.Fields) > 0 {
-		q.Set("fields", strings.Join(placeSearchFieldMasksAsStringArray(r.Fields), ","))
-	}
-
-	if r.Language != "" {
-		q.Set("language", r.Language)
-	}
-
-	if r.LocationBias != "" {
-		switch r.LocationBias {
-		case FindPlaceFromTextLocationBiasIP:
-			q.Set("locationbias", "ipbias")
-		case FindPlaceFromTextLocationBiasPoint:
-			q.Set("locationbias", fmt.Sprintf("point:%s", r.LocationBiasPoint.String()))
-		case FindPlaceFromTextLocationBiasCircular:
-			q.Set("locationbias", fmt.Sprintf("circle:%d@%s", r.LocationBiasRadius, r.LocationBiasCenter.String()))
-		case FindPlaceFromTextLocationBiasRectangular:
-			q.Set("locationbias", fmt.Sprintf("rectangle:%s|%s", r.LocationBiasSouthWest.String(), r.LocationBiasNorthEast.String()))
-		}
-	}
-
-	return q
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // FindPlaceFromTextResponse is a response to the Find Place From Text request
@@ -1071,45 +706,6 @@ var findPlaceFromTextAPI = &apiConfig{
 // FindPlaceFromText takes a text input, and returns a place. The text input
 // can be any kind of Places data, for example, a name, address, or phone number.
 func (c *Client) FindPlaceFromText(ctx context.Context, r *FindPlaceFromTextRequest) (FindPlaceFromTextResponse, error) {
-
-	if r.Input == "" {
-		return FindPlaceFromTextResponse{}, errors.New("maps: Input required")
-	}
-
-	if r.InputType == "" {
-		return FindPlaceFromTextResponse{}, errors.New("maps: InputType required")
-	}
-
-	if r.LocationBias != "" {
-		switch r.LocationBias {
-		case FindPlaceFromTextLocationBiasPoint:
-			if r.LocationBiasPoint == nil {
-				return FindPlaceFromTextResponse{}, errors.New("maps: LocationBiasPoint required when LocationBias set to FindPlaceFromTextLocationBiasPoint")
-			}
-		case FindPlaceFromTextLocationBiasCircular:
-			if r.LocationBiasCenter == nil || r.LocationBiasRadius == 0 {
-				return FindPlaceFromTextResponse{}, errors.New("maps: LocationBiasCenter and LocationBiasRadius required when LocationBias set to FindPlaceFromTextLocationBiasCircle")
-			}
-		case FindPlaceFromTextLocationBiasRectangular:
-			if r.LocationBiasSouthWest == nil || r.LocationBiasNorthEast == nil {
-				return FindPlaceFromTextResponse{}, errors.New("maps: LocationBiasSouthWest and LocationBiasNorthEast required when LocationBias set to FindPlaceFromTextLocationBiasRectangle")
-			}
-		}
-	}
-
-	var response struct {
-		Candidates       []PlacesSearchResult `json:"candidates,omitempty"`
-		HTMLAttributions []string             `json:"html_attributions,omitempty"`
-		commonResponse
-	}
-
-	if err := c.getJSON(ctx, findPlaceFromTextAPI, r, &response); err != nil {
-		return FindPlaceFromTextResponse{}, err
-	}
-
-	if err := response.StatusError(); err != nil {
-		return FindPlaceFromTextResponse{}, err
-	}
-
-	return FindPlaceFromTextResponse{response.Candidates, response.HTMLAttributions}, nil
+	_ = "STUB: not implemented"
+	return *new(FindPlaceFromTextResponse), nil
 }

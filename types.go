@@ -18,8 +18,6 @@
 package maps
 
 import (
-	"fmt"
-	"strings"
 	"time"
 )
 
@@ -299,202 +297,8 @@ const (
 
 // ParsePlaceType will parse a string representation of a PlaceType.
 func ParsePlaceType(placeType string) (PlaceType, error) {
-	switch strings.ToLower(placeType) {
-	case "accounting":
-		return PlaceTypeAccounting, nil
-	case "airport":
-		return PlaceTypeAirport, nil
-	case "amusement_park":
-		return PlaceTypeAmusementPark, nil
-	case "aquarium":
-		return PlaceTypeAquarium, nil
-	case "art_gallery":
-		return PlaceTypeArtGallery, nil
-	case "atm":
-		return PlaceTypeAtm, nil
-	case "bakery":
-		return PlaceTypeBakery, nil
-	case "bank":
-		return PlaceTypeBank, nil
-	case "bar":
-		return PlaceTypeBar, nil
-	case "beauty_salon":
-		return PlaceTypeBeautySalon, nil
-	case "bicycle_store":
-		return PlaceTypeBicycleStore, nil
-	case "book_store":
-		return PlaceTypeBookStore, nil
-	case "bowling_alley":
-		return PlaceTypeBowlingAlley, nil
-	case "bus_station":
-		return PlaceTypeBusStation, nil
-	case "cafe":
-		return PlaceTypeCafe, nil
-	case "campground":
-		return PlaceTypeCampground, nil
-	case "car_dealer":
-		return PlaceTypeCarDealer, nil
-	case "car_rental":
-		return PlaceTypeCarRental, nil
-	case "car_repair":
-		return PlaceTypeCarRepair, nil
-	case "car_wash":
-		return PlaceTypeCarWash, nil
-	case "casino":
-		return PlaceTypeCasino, nil
-	case "cemetery":
-		return PlaceTypeCemetery, nil
-	case "church":
-		return PlaceTypeChurch, nil
-	case "city_hall":
-		return PlaceTypeCityHall, nil
-	case "clothing_store":
-		return PlaceTypeClothingStore, nil
-	case "convenience_store":
-		return PlaceTypeConvenienceStore, nil
-	case "courthouse":
-		return PlaceTypeCourthouse, nil
-	case "dentist":
-		return PlaceTypeDentist, nil
-	case "department_store":
-		return PlaceTypeDepartmentStore, nil
-	case "doctor":
-		return PlaceTypeDoctor, nil
-	case "drugstore":
-		return PlaceTypeDrugstore, nil
-	case "electrician":
-		return PlaceTypeElectrician, nil
-	case "electronics_store":
-		return PlaceTypeElectronicsStore, nil
-	case "embassy":
-		return PlaceTypeEmbassy, nil
-	case "fire_station":
-		return PlaceTypeFireStation, nil
-	case "florist":
-		return PlaceTypeFlorist, nil
-	case "funeral_home":
-		return PlaceTypeFuneralHome, nil
-	case "furniture_store":
-		return PlaceTypeFurnitureStore, nil
-	case "gas_station":
-		return PlaceTypeGasStation, nil
-	case "gym":
-		return PlaceTypeGym, nil
-	case "hair_care":
-		return PlaceTypeHairCare, nil
-	case "hardware_store":
-		return PlaceTypeHardwareStore, nil
-	case "hindu_temple":
-		return PlaceTypeHinduTemple, nil
-	case "home_goods_store":
-		return PlaceTypeHomeGoodsStore, nil
-	case "hospital":
-		return PlaceTypeHospital, nil
-	case "insurance_agency":
-		return PlaceTypeInsuranceAgency, nil
-	case "jewelry_store":
-		return PlaceTypeJewelryStore, nil
-	case "laundry":
-		return PlaceTypeLaundry, nil
-	case "lawyer":
-		return PlaceTypeLawyer, nil
-	case "library":
-		return PlaceTypeLibrary, nil
-	case "light_rail_station":
-		return PlaceTypeLightRailStation, nil
-	case "liquor_store":
-		return PlaceTypeLiquorStore, nil
-	case "local_government_office":
-		return PlaceTypeLocalGovernmentOffice, nil
-	case "locksmith":
-		return PlaceTypeLocksmith, nil
-	case "lodging":
-		return PlaceTypeLodging, nil
-	case "meal_delivery":
-		return PlaceTypeMealDelivery, nil
-	case "meal_takeaway":
-		return PlaceTypeMealTakeaway, nil
-	case "mosque":
-		return PlaceTypeMosque, nil
-	case "movie_rental":
-		return PlaceTypeMovieRental, nil
-	case "movie_theater":
-		return PlaceTypeMovieTheater, nil
-	case "moving_company":
-		return PlaceTypeMovingCompany, nil
-	case "museum":
-		return PlaceTypeMuseum, nil
-	case "night_club":
-		return PlaceTypeNightClub, nil
-	case "painter":
-		return PlaceTypePainter, nil
-	case "park":
-		return PlaceTypePark, nil
-	case "parking":
-		return PlaceTypeParking, nil
-	case "pet_store":
-		return PlaceTypePetStore, nil
-	case "pharmacy":
-		return PlaceTypePharmacy, nil
-	case "physiotherapist":
-		return PlaceTypePhysiotherapist, nil
-	case "plumber":
-		return PlaceTypePlumber, nil
-	case "police":
-		return PlaceTypePolice, nil
-	case "post_office":
-		return PlaceTypePostOffice, nil
-	case "primary_school":
-		return PlaceTypePrimarySchool, nil
-	case "real_estate_agency":
-		return PlaceTypeRealEstateAgency, nil
-	case "restaurant":
-		return PlaceTypeRestaurant, nil
-	case "roofing_contractor":
-		return PlaceTypeRoofingContractor, nil
-	case "rv_park":
-		return PlaceTypeRvPark, nil
-	case "school":
-		return PlaceTypeSchool, nil
-	case "secondary_school":
-		return PlaceTypeSecondarySchool, nil
-	case "shoe_store":
-		return PlaceTypeShoeStore, nil
-	case "shopping_mall":
-		return PlaceTypeShoppingMall, nil
-	case "spa":
-		return PlaceTypeSpa, nil
-	case "stadium":
-		return PlaceTypeStadium, nil
-	case "storage":
-		return PlaceTypeStorage, nil
-	case "store":
-		return PlaceTypeStore, nil
-	case "subway_station":
-		return PlaceTypeSubwayStation, nil
-	case "supermarket":
-		return PlaceTypeSupermarket, nil
-	case "synagogue":
-		return PlaceTypeSynagogue, nil
-	case "taxi_stand":
-		return PlaceTypeTaxiStand, nil
-	case "tourist_attraction":
-		return PlaceTypeTouristAttraction, nil
-	case "train_station":
-		return PlaceTypeTrainStation, nil
-	case "transit_station":
-		return PlaceTypeTransitStation, nil
-	case "travel_agency":
-		return PlaceTypeTravelAgency, nil
-	case "university":
-		return PlaceTypeUniversity, nil
-	case "veterinary_care":
-		return PlaceTypeVeterinaryCare, nil
-	case "zoo":
-		return PlaceTypeZoo, nil
-	default:
-		return PlaceType(""), fmt.Errorf("Unknown PlaceType \"%v\"", placeType)
-	}
+	_ = "STUB: not implemented"
+	return *new(PlaceType), nil
 }
 
 // AutocompletePlaceType restricts Place Autocomplete API to the results to places
@@ -513,20 +317,8 @@ const (
 // ParseAutocompletePlaceType will parse a string representation of a
 // AutocompletePlaceTypes.
 func ParseAutocompletePlaceType(placeType string) (AutocompletePlaceType, error) {
-	switch strings.ToLower(placeType) {
-	case "geocode":
-		return AutocompletePlaceTypeGeocode, nil
-	case "address":
-		return AutocompletePlaceTypeAddress, nil
-	case "establishment":
-		return AutocompletePlaceTypeEstablishment, nil
-	case "(regions)":
-		return AutocompletePlaceTypeRegions, nil
-	case "(cities)":
-		return AutocompletePlaceTypeCities, nil
-	default:
-		return AutocompletePlaceType(""), fmt.Errorf("Unknown AutocompletePlaceType \"%v\"", placeType)
-	}
+	_ = "STUB: not implemented"
+	return *new(AutocompletePlaceType), nil
 }
 
 // PlaceDetailsFieldMask allows you to specify which fields are to be returned with
@@ -590,117 +382,14 @@ const (
 // ParsePlaceDetailsFieldMask will parse a string representation of
 // PlaceDetailsFieldMask.
 func ParsePlaceDetailsFieldMask(placeDetailsFieldMask string) (PlaceDetailsFieldMask, error) {
-	switch strings.ToLower(placeDetailsFieldMask) {
-	case "address_component":
-		return PlaceDetailsFieldMaskAddressComponent, nil
-	case "adr_address":
-		return PlaceDetailsFieldMaskADRAddress, nil
-	case "business_status":
-		return PlaceDetailsFieldMaskBusinessStatus, nil
-	case "curbside_pickup":
-		return PlaceDetailsFieldMaskCurbsidePickup, nil
-	case "delivery":
-		return PlaceDetailsFieldMaskDelivery, nil
-	case "dine_in":
-		return PlaceDetailsFieldMaskDineIn, nil
-	case "editorial_summary":
-		return PlaceDetailsFieldMaskEditorialSummary, nil
-	case "formatted_address":
-		return PlaceDetailsFieldMaskFormattedAddress, nil
-	case "formatted_phone_number":
-		return PlaceDetailsFieldMaskFormattedPhoneNumber, nil
-	case "geometry":
-		return PlaceDetailsFieldMaskGeometry, nil
-	case "geometry/location":
-		return PlaceDetailsFieldMaskGeometryLocation, nil
-	case "geometry/location/lat":
-		return PlaceDetailsFieldMaskGeometryLocationLat, nil
-	case "geometry/location/lng":
-		return PlaceDetailsFieldMaskGeometryLocationLng, nil
-	case "geometry/viewport":
-		return PlaceDetailsFieldMaskGeometryViewport, nil
-	case "geometry/viewport/northeast":
-		return PlaceDetailsFieldMaskGeometryViewportNortheast, nil
-	case "geometry/viewport/northeast/lat":
-		return PlaceDetailsFieldMaskGeometryViewportNortheastLat, nil
-	case "geometry/viewport/northeast/lng":
-		return PlaceDetailsFieldMaskGeometryViewportNortheastLng, nil
-	case "geometry/viewport/southwest":
-		return PlaceDetailsFieldMaskGeometryViewportSouthwest, nil
-	case "geometry/viewport/southwest/lat":
-		return PlaceDetailsFieldMaskGeometryViewportSouthwestLat, nil
-	case "geometry/viewport/southwest/lng":
-		return PlaceDetailsFieldMaskGeometryViewportSouthwestLng, nil
-	case "icon":
-		return PlaceDetailsFieldMaskIcon, nil
-	case "id":
-		return PlaceDetailsFieldMaskID, nil
-	case "international_phone_number":
-		return PlaceDetailsFieldMaskInternationalPhoneNumber, nil
-	case "name":
-		return PlaceDetailsFieldMaskName, nil
-	case "opening_hours":
-		return PlaceDetailsFieldMaskOpeningHours, nil
-	case "current_opening_hours":
-		return PlaceDetailsFieldMaskCurrentOpeningHours, nil
-	case "secondary_opening_hours":
-		return PlaceDetailsFieldMaskSecondaryOpeningHours, nil
-	case "permanently_closed":
-		return PlaceDetailsFieldMaskPermanentlyClosed, nil
-	case "photos":
-		return PlaceDetailsFieldMaskPhotos, nil
-	case "place_id":
-		return PlaceDetailsFieldMaskPlaceID, nil
-	case "price_level":
-		return PlaceDetailsFieldMaskPriceLevel, nil
-	case "rating":
-		return PlaceDetailsFieldMaskRatings, nil
-	case "user_ratings_total":
-		return PlaceDetailsFieldMaskUserRatingsTotal, nil
-	case "reservable":
-		return PlaceDetailsFieldMaskReservable, nil
-	case "reviews":
-		return PlaceDetailsFieldMaskReviews, nil
-	case "serves_beer":
-		return PlaceDetailsFieldMaskServesBeer, nil
-	case "serves_breakfast":
-		return PlaceDetailsFieldMaskServesBreakfast, nil
-	case "serves_brunch":
-		return PlaceDetailsFieldMaskServesBrunch, nil
-	case "serves_dinner":
-		return PlaceDetailsFieldMaskServesDinner, nil
-	case "serves_lunch":
-		return PlaceDetailsFieldMaskServesLunch, nil
-	case "serves_vegetarian_food":
-		return PlaceDetailsFieldMaskServesVegetarianFood, nil
-	case "serves_wine":
-		return PlaceDetailsFieldMaskServesWine, nil
-	case "takeout":
-		return PlaceDetailsFieldMaskTakeout, nil
-	case "types":
-		return PlaceDetailsFieldMaskTypes, nil
-	case "url":
-		return PlaceDetailsFieldMaskURL, nil
-	case "utc_offset":
-		return PlaceDetailsFieldMaskUTCOffset, nil
-	case "vicinity":
-		return PlaceDetailsFieldMaskVicinity, nil
-	case "website":
-		return PlaceDetailsFieldMaskWebsite, nil
-	case "wheelchair_accessible_entrance":
-		return PlaceDetailsFieldMaskWheelchairAccessibleEntrance, nil
-	default:
-		return PlaceDetailsFieldMask(""), fmt.Errorf("Unknown PlaceDetailsFieldMask \"%v\"", placeDetailsFieldMask)
-	}
+	_ = "STUB: not implemented"
+	return *new(PlaceDetailsFieldMask), nil
 }
 
 // fieldsAsStringArray converts []PlaceDetailsFieldMask to []string
 func placeDetailsFieldMasksAsStringArray(fields []PlaceDetailsFieldMask) []string {
-	var res []string
-	for _, el := range fields {
-		res = append(res, string(el))
-	}
-	return res
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // PlaceSearchFieldMask allows you to specify which fields are to be returned with
@@ -742,70 +431,11 @@ const (
 // ParsePlaceSearchFieldMask will parse a string representation of
 // PlaceSearchFieldMask.
 func ParsePlaceSearchFieldMask(placeSearchFieldMask string) (PlaceSearchFieldMask, error) {
-	switch strings.ToLower(placeSearchFieldMask) {
-	case "business_status":
-		return PlaceSearchFieldMaskBusinessStatus, nil
-	case "formatted_address":
-		return PlaceSearchFieldMaskFormattedAddress, nil
-	case "geometry":
-		return PlaceSearchFieldMaskGeometry, nil
-	case "geometry/location":
-		return PlaceSearchFieldMaskGeometryLocation, nil
-	case "geometry/location/lat":
-		return PlaceSearchFieldMaskGeometryLocationLat, nil
-	case "geometry/location/lng":
-		return PlaceSearchFieldMaskGeometryLocationLng, nil
-	case "geometry/viewport":
-		return PlaceSearchFieldMaskGeometryViewport, nil
-	case "geometry/viewport/northeast":
-		return PlaceSearchFieldMaskGeometryViewportNortheast, nil
-	case "geometry/viewport/northeast/lat":
-		return PlaceSearchFieldMaskGeometryViewportNortheastLat, nil
-	case "geometry/viewport/northeast/lng":
-		return PlaceSearchFieldMaskGeometryViewportNortheastLng, nil
-	case "geometry/viewport/southwest":
-		return PlaceSearchFieldMaskGeometryViewportSouthwest, nil
-	case "geometry/viewport/southwest/lat":
-		return PlaceSearchFieldMaskGeometryViewportSouthwestLat, nil
-	case "geometry/viewport/southwest/lng":
-		return PlaceSearchFieldMaskGeometryViewportSouthwestLng, nil
-	case "icon":
-		return PlaceSearchFieldMaskIcon, nil
-	case "id":
-		return PlaceSearchFieldMaskID, nil
-	case "name":
-		return PlaceSearchFieldMaskName, nil
-	case "opening_hours":
-		return PlaceSearchFieldMaskOpeningHours, nil
-	case "opening_hours/open_now":
-		return PlaceSearchFieldMaskOpeningHoursOpenNow, nil
-	case "permanently_closed":
-		return PlaceSearchFieldMaskPermanentlyClosed, nil
-	case "photos":
-		return PlaceSearchFieldMaskPhotos, nil
-	case "place_id":
-		return PlaceSearchFieldMaskPlaceID, nil
-	case "price_level":
-		return PlaceSearchFieldMaskPriceLevel, nil
-	case "rating":
-		return PlaceSearchFieldMaskRating, nil
-	case "user_ratings_total":
-		return PlaceSearchFieldMaskUserRatingsTotal, nil
-	case "reference":
-		return PlaceSearchFieldMaskReference, nil
-	case "types":
-		return PlaceSearchFieldMaskTypes, nil
-	case "vicinity":
-		return PlaceSearchFieldMaskVicinity, nil
-	default:
-		return PlaceSearchFieldMask(""), fmt.Errorf("Unknown PlaceSearchFieldMask \"%v\"", placeSearchFieldMask)
-	}
+	_ = "STUB: not implemented"
+	return *new(PlaceSearchFieldMask), nil
 }
 
 func placeSearchFieldMasksAsStringArray(fields []PlaceSearchFieldMask) []string {
-	var res []string
-	for _, el := range fields {
-		res = append(res, string(el))
-	}
-	return res
+	_ = "STUB: not implemented"
+	return nil
 }

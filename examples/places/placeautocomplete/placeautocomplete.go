@@ -19,10 +19,6 @@ package main
 import (
 	"context"
 	"flag"
-	"fmt"
-	"log"
-	"os"
-	"strings"
 
 	"github.com/kr/pretty"
 	"googlemaps.github.io/maps"
@@ -42,18 +38,9 @@ var (
 	strictbounds = flag.Bool("strictbounds", false, "Whether to strictly enforce bounds.")
 )
 
-func usageAndExit(msg string) {
-	fmt.Fprintln(os.Stderr, msg)
-	fmt.Println("Flags:")
-	flag.PrintDefaults()
-	os.Exit(2)
-}
+func usageAndExit(msg string) { _ = "STUB: not implemented"; return }
 
-func check(err error) {
-	if err != nil {
-		log.Fatalf("fatal error: %s", err)
-	}
-}
+func check(err error) { _ = "STUB: not implemented"; return }
 
 func main() {
 	flag.Parse()
@@ -92,32 +79,16 @@ func main() {
 }
 
 func parseLocation(location string, r *maps.PlaceAutocompleteRequest) {
-	if location != "" {
-		l, err := maps.ParseLatLng(location)
-		check(err)
-		r.Location = &l
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func parsePlaceType(placeType string, r *maps.PlaceAutocompleteRequest) {
-	if placeType != "" {
-		t, err := maps.ParseAutocompletePlaceType(placeType)
-		check(err)
-		r.Types = t
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func parseComponents(components string, r *maps.PlaceAutocompleteRequest) {
-	if components != "" {
-		c := strings.Split(components, "|")
-		for _, cf := range c {
-			i := strings.Split(cf, ":")
-			switch i[0] {
-			case "country":
-				r.Components[maps.ComponentCountry] = append(r.Components[maps.ComponentCountry], i[1])
-			default:
-				log.Fatalf("Unsupported component \"%v\"", i[0])
-			}
-		}
-	}
+	_ = "STUB: not implemented"
+	return
 }
